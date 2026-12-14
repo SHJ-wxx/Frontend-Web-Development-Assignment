@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="1999년부터 2026년까지 한국 인터넷의 네 시대를 만나보는 아카이브">
+  <title>한국 인터넷 시간여행 박물관 | K-WEB ARCHIVE</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script defer src="./assets/vendor/jquery-4.1.0.min.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="wordmark" type="button" data-view-target="home-view" data-focus-target="home-title" aria-label="K-WEB ARCHIVE 홈">
+        <span class="wordmark-icon" aria-hidden="true"></span>
+        <span>K-WEB ARCHIVE</span>
+      </button>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <button type="button" data-view-target="home-view" data-focus-target="eras-title" aria-current="page">시대 선택</button>
+        <button type="button" data-view-target="collection-view" data-focus-target="collection-title">수집함</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <noscript><p class="container script-notice">시대 선택과 수집함을 이용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+
+    <section id="home-view" data-view aria-labelledby="home-title">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 id="home-title" tabindex="-1">한국 인터넷<br>
+              시간여행 박물관</h1>
+            <p>야후코리아의 디렉터리에서 네이버 AI탭까지.<br class="desktop-break"> 한국 인터넷의 변화가 담긴 네 시대를 만나보세요.</p>
+            <button class="primary-button" type="button" data-view-target="home-view" data-focus-target="eras-title">
+              시대 고르기 <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-window">
+              <div class="window-bar"><i></i><i></i><i></i></div>
+              <div class="globe"></div>
+              <div class="window-pointer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="container era-section" aria-labelledby="eras-title">
+        <h2 id="eras-title" tabindex="-1">시대를 선택하세요</h2>
+        <ul class="card-grid era-list">
+          <li>
+            <button class="era-card" type="button" data-era-select data-era="1999" aria-labelledby="year-1999 name-1999" aria-describedby="summary-1999">
+              <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+              <span class="era-card-body">
+                <span class="era-year" id="year-1999">1999</span>
+                <span class="era-name" id="name-1999">야후코리아</span>
+                <span class="era-summary" id="summary-1999">주제별 웹 디렉터리</span>
+                <span class="era-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="era-card" type="button" data-era-select data-era="2005" aria-labelledby="year-2005 name-2005" aria-describedby="summary-2005">
+              <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+              <span class="era-card-body">
+                <span class="era-year" id="year-2005">2005</span>
+                <span class="era-name" id="name-2005">싸이월드</span>
+                <span class="era-summary" id="summary-2005">미니홈피와 방명록</span>
+                <span class="era-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="era-card" type="button" data-era-select data-era="2014" aria-labelledby="year-2014 name-2014" aria-describedby="summary-2014">
+              <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+              <span class="era-card-body">
+                <span class="era-year" id="year-2014">2014</span>
+                <span class="era-name" id="name-2014">카카오스토리</span>
+                <span class="era-summary" id="summary-2014">사진으로 나누는 일상</span>
+                <span class="era-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="era-card" type="button" data-era-select data-era="2026" aria-labelledby="year-2026 name-2026" aria-describedby="summary-2026">
+              <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+              <span class="era-card-body">
+                <span class="era-year" id="year-2026">2026</span>
+                <span class="era-name" id="name-2026">네이버 AI탭</span>
+                <span class="era-summary" id="summary-2026">질문이 이어지는 검색</span>
+                <span class="era-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="container inner-view" id="experience-view" data-view aria-labelledby="experience-title" hidden>
+      <button class="back-button" type="button" data-view-target="home-view" data-focus-target="eras-title">
+        <span aria-hidden="true">←</span> 시대 선택으로 돌아가기
+      </button>
+      <div class="view-heading">
+        <p class="era-year" id="experience-year"></p>
+        <h1 id="experience-title" tabindex="-1" aria-describedby="experience-year"></h1>
+        <p class="view-description" id="experience-summary"></p>
+      </div>
+      <div class="experience-grid">
+        <section class="panel" aria-labelledby="preview-title">
+          <div class="era-art experience-art" id="experience-art" aria-hidden="true"><span class="era-symbol"></span></div>
+          <div class="panel-body">
+            <h2 id="preview-title">체험 준비 중</h2>
+          </div>
+        </section>
+        <aside class="panel guide" aria-labelledby="guide-title">
+          <h2 id="guide-title">미션 가이드</h2>
+          <p class="guide-status">현재 수행할 수 있는 미션이 없습니다.</p>
+          <h3>시대 배경</h3>
+          <p id="guide-context"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container inner-view" id="collection-view" data-view aria-labelledby="collection-title" hidden>
+      <button class="back-button" type="button" data-view-target="home-view" data-focus-target="eras-title">
+        <span aria-hidden="true">←</span> 시대 선택으로 돌아가기
+      </button>
+      <div class="collection-heading">
+        <div class="view-heading">
+          <h1 id="collection-title" tabindex="-1">나의 인터넷 유물 수집함</h1>
+          <p class="view-description">수집함 미리보기입니다. 배지 획득과 저장은 준비 중입니다.</p>
+        </div>
+        <div class="collection-progress">
+          <label for="collection-progress">수집 현황 <strong>0/4</strong></label>
+          <progress id="collection-progress" value="0" max="4"></progress>
+        </div>
+      </div>
+      <ul class="card-grid badge-list" aria-label="예정 배지">
+        <li class="badge-card" data-era="1999">
+          <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+          <h2>1999 인터넷 접속</h2>
+          <p>획득 준비 중</p>
+        </li>
+        <li class="badge-card" data-era="2005">
+          <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+          <h2>2005 미니홈피</h2>
+          <p>획득 준비 중</p>
+        </li>
+        <li class="badge-card" data-era="2014">
+          <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+          <h2>2014 모바일 공유</h2>
+          <p>획득 준비 중</p>
+        </li>
+        <li class="badge-card" data-era="2026">
+          <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+          <h2>2026 AI 검색</h2>
+          <p>획득 준비 중</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
