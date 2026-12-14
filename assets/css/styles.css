@@ -448,6 +448,14 @@ button {
   padding-block: 12px;
 }
 
+#jquery-notice {
+  margin-top: 12px;
+  padding-inline: 14px;
+  border-left: 3px solid #935e19;
+  background: #fff4d2;
+  color: #60420e;
+}
+
 .inner-view {
   padding-block: 31px 56px;
 }
@@ -519,6 +527,45 @@ button {
 
 .guide h3 {
   font-size: 16px;
+}
+
+.secondary-button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--green-dark);
+  font-weight: 650;
+}
+
+.secondary-button:hover {
+  background: #eef2ec;
+}
+
+.secondary-button[aria-disabled="true"],
+.site-header button:disabled,
+#home-view button:disabled {
+  cursor: not-allowed;
+}
+
+.guide-reference {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.guide #reference-status:empty {
+  margin: 0;
+}
+
+#reference-result {
+  margin-top: 8px;
+}
+
+#reference-source {
+  color: var(--green-dark);
+  text-underline-offset: 3px;
 }
 
 .era-exhibit {
@@ -854,6 +901,37 @@ button {
 .collection-progress progress::-webkit-progress-bar {
   border-radius: 4px;
   background: #e7ebe5;
+}
+
+.collection-help {
+  margin-top: 18px;
+}
+
+#badge-conditions-toggle span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 1px 3px 4px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+}
+
+#badge-conditions-toggle[aria-expanded="true"] span {
+  margin-bottom: 0;
+  transform: rotate(225deg);
+}
+
+#badge-conditions ul {
+  margin: 10px 0 0;
+  padding: 10px 16px 10px 35px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+#badge-conditions li + li {
+  margin-top: 4px;
 }
 
 .storage-status:not(:empty) {

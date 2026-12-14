@@ -1,4 +1,11 @@
-$(function () {
+if (!window.jQuery) {
+  document.getElementById("jquery-notice").hidden = false;
+  for (const button of document.querySelectorAll(".site-header button, #home-view button")) {
+    button.disabled = true;
+  }
+}
+
+window.jQuery?.(function ($) {
   const eraContexts = {
     "1999": "야후코리아는 웹사이트 링크를 주제별로 묶은 디렉터리를 제공했습니다. 이용자는 관심 있는 분류를 따라 사이트를 찾을 수 있었습니다.",
     "2005": "싸이월드 미니홈피의 방명록은 방문자가 짧은 글로 인사와 안부를 남기던 공간이었습니다.",
@@ -57,8 +64,114 @@ $(function () {
   const $guestbookEntry = $("#guestbook-entry");
   const $storyPhoto = $("#story-photo");
   const $storyPublish = $("#story-publish");
+  const referenceButton = document.getElementById("reference-load");
+  const referenceStatus = document.getElementById("reference-status");
+  const referenceResult = document.getElementById("reference-result");
+  const referenceTitle = document.getElementById("reference-title");
+  const referenceSummary = document.getElementById("reference-summary");
+  const referenceSource = document.getElementById("reference-source");
+  const referenceButtonLabel = referenceButton.textContent;
+  const $conditionsButton = $("#badge-conditions-toggle");
+  const $conditionsPanel = $("#badge-conditions");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let activeEra = null;
   let missionStep = null;
+  let referenceRequest = null;
+  let conditionsOpen = false;
+
+  function resetReferences() {
+    referenceRequest?.abort();
+    referenceRequest = null;
+    referenceButton.removeAttribute("aria-disabled");
+    referenceButton.textContent = referenceButtonLabel;
+    referenceStatus.textContent = "";
+    referenceResult.hidden = true;
+    referenceTitle.textContent = "";
+    referenceSummary.textContent = "";
+    referenceSource.textContent = "";
+    referenceSource.removeAttribute("href");
+  }
+
+  async function loadReferences() {
+    if (!activeEra || referenceRequest) return;
+
+    const eraId = activeEra;
+    const request = new AbortController();
+    referenceRequest = request;
+    referenceButton.setAttribute("aria-disabled", "true");
+    referenceResult.hidden = true;
+    referenceStatus.textContent = "참고 자료를 불러오는 중이에요.";
+
+    try {
+      const response = await fetch("./assets/data/era-references.json", {
+        signal: request.signal,
+        cache: "no-cache"
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      const references = await response.json();
+      if (referenceRequest !== request) return;
+      if (!references || typeof references !== "object" || Array.isArray(references)) {
+        throw new Error("Invalid reference data");
+      }
+
+      const reference = references[eraId];
+      referenceButton.textContent = referenceButtonLabel;
+      if (reference == null) {
+        referenceStatus.textContent = "이 시대의 참고 자료가 없어요.";
+        return;
+      }
+
+      const { title, summary, sourceLabel, sourceUrl } = reference;
+      if (![title, summary, sourceLabel, sourceUrl].every(value => typeof value === "string" && value.trim())) {
+        throw new Error("Incomplete reference");
+      }
+      const source = new URL(sourceUrl);
+      if (source.protocol !== "https:") throw new Error("Invalid source URL");
+
+      referenceTitle.textContent = title;
+      referenceSummary.textContent = summary;
+      referenceSource.textContent = `출처 · ${sourceLabel}`;
+      referenceSource.href = source.href;
+      referenceResult.hidden = false;
+      referenceStatus.textContent = "참고 자료를 불러왔어요. 아래에서 요약과 출처를 확인할 수 있어요.";
+    } catch {
+      if (referenceRequest !== request) return;
+
+      referenceStatus.textContent = "참고 자료를 불러오지 못했어요. 다시 시도해 주세요.";
+      referenceButton.textContent = "참고 자료 다시 시도";
+    } finally {
+      if (referenceRequest === request) {
+        referenceRequest = null;
+        referenceButton.removeAttribute("aria-disabled");
+      }
+    }
+  }
+
+  referenceButton.addEventListener("click", loadReferences);
+
+  $conditionsButton.on("click", function () {
+    conditionsOpen = !conditionsOpen;
+    const duration = reducedMotion.matches ? 0 : 200;
+    $conditionsPanel.stop(true);
+
+    if (conditionsOpen) {
+      if ($conditionsPanel.prop("hidden")) {
+        $conditionsPanel.hide().prop("hidden", false);
+      }
+      $conditionsButton.attr("aria-expanded", "true");
+      $conditionsPanel.slideDown(duration);
+    } else {
+      $conditionsPanel.slideUp(duration, function () {
+        $conditionsPanel.prop("hidden", true);
+        $conditionsButton.attr("aria-expanded", "false");
+      });
+    }
+  });
+
+  reducedMotion.addEventListener("change", function (event) {
+    if (event.matches) $conditionsPanel.finish();
+  });
 
   function renderCollection() {
     $badgeCards.each(function () {
@@ -175,6 +288,7 @@ $(function () {
     if (!activeEra) return;
 
     missionResets[activeEra]();
+    resetReferences();
     activeEra = null;
     showMissionStep(null);
   }
