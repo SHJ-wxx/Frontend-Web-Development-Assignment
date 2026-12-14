@@ -43,7 +43,11 @@
 | K14-2 | 카카오 공식 사업보고서의 서비스 설명. 사진·동영상·글을 통해 일상을 공유하는 SNS임을 확인한다. 이 문서는 기능 근거이며 1월 앱 UI의 캡처는 아니다. | [카카오 사업보고서, 카카오스토리 항목](https://www.kakaocorp.com/upload_resources/ir/saup/saup_20150407034646.pdf#page=27) |
 | K14-3 | 2014년 5월 PC 웹 버전 공개 기사와 이미지. 모바일 앱 2.0과 화면 기준을 혼용하지 않기 위한 비교 자료다. | [경향신문, 카카오스토리 웹버전 출시, 2014-05-26](https://www.khan.co.kr/article/201405261532421) |
 
-**가이드와 화면 적용** · 2014년 초 모바일 앱 2.0을 기준으로 사진이 담긴 시간순 피드와 스토리 작성 행동을 표현한다. 원본 글쓰기 화면의 버튼 이름, 위치, 사진 선택 절차는 추가 확인이 필요하다. 예시 사진 선택 과정은 프로젝트의 체험용 흐름이다.
+**가이드와 화면 적용** · 2014년 초 모바일 앱 2.0을 기준으로 사진이 담긴 피드와 스토리 작성 행동을 표현한다. 원본 글쓰기 화면의 버튼 이름, 위치, 사진 선택 절차는 추가 확인이 필요하다. 예시 사진 선택 과정은 프로젝트의 체험용 흐름이다.
+
+| 자산 | 원본과 사용 조건 | 적용 범위 |
+| --- | --- | --- |
+| [story-coffee.jpg](../assets/images/story-coffee.jpg) | Edward, *Cup of coffee in Café Butter – Prenzlauer Berg, Berlin* (2019-10-27). Wikimedia Commons의 저작자 자작 표기 및 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 사용 조건을 2026-12-14에 확인했다. [원본 파일 설명](https://commons.wikimedia.org/wiki/File:Cup_of_coffee_in_Caf%C3%A9_Butter_-_Prenzlauer_Berg,_Berlin.jpg) | Commons가 제공하는 500×500 JPEG를 로컬에 저장해 사진 선택과 체험용 게시물에 사용한다. 2019년 촬영 사진이며 2014년 카카오스토리 화면 자료는 K14-1을 참조한다. |
 
 ## 2026 네이버 AI탭
 

@@ -26,6 +26,7 @@
 
   <main>
     <noscript><p class="container script-notice">시대 선택과 수집함을 이용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+    <p class="container storage-status" role="status"></p>
 
     <section id="home-view" data-view aria-labelledby="home-title">
       <div class="hero">
@@ -109,10 +110,28 @@
         <p class="view-description" id="experience-summary"></p>
       </div>
       <div class="experience-grid">
-        <section class="panel" id="experience-preview" aria-labelledby="preview-title">
-          <div class="era-art experience-art" id="experience-art" aria-hidden="true"><span class="era-symbol"></span></div>
-          <div class="panel-body">
-            <h2 id="preview-title">체험 준비 중</h2>
+        <section class="panel era-exhibit directory" data-experience-era="1999" aria-labelledby="directory-title" hidden>
+          <header class="exhibit-heading">
+            <h2 id="directory-title">웹 디렉터리</h2>
+            <span>체험용 구성</span>
+          </header>
+          <div class="exhibit-body">
+            <button class="exhibit-action" id="directory-open" type="button" aria-controls="directory-list" aria-expanded="false" data-mission-target>주제별 디렉터리 열기</button>
+            <ul class="directory-topics" id="directory-list" hidden>
+              <li>
+                <h3>과학 <span>· 체험용 분류</span></h3>
+                <button class="exhibit-action" type="button" data-directory-entry="stargazing" aria-controls="directory-detail">별빛 관측 모임</button>
+              </li>
+              <li>
+                <h3>생활 <span>· 체험용 분류</span></h3>
+                <button class="exhibit-action" id="directory-goal" type="button" data-directory-entry="library" aria-controls="directory-detail" data-mission-target>동네 도서관 안내</button>
+              </li>
+            </ul>
+            <article class="exhibit-result" id="directory-detail" aria-labelledby="directory-detail-title" hidden>
+              <p class="exhibit-label">체험용 상세</p>
+              <h3 id="directory-detail-title" tabindex="-1"></h3>
+              <p id="directory-detail-copy"></p>
+            </article>
           </div>
         </section>
         <section class="panel minihome" data-experience-era="2005" aria-labelledby="minihome-title" hidden>
@@ -146,6 +165,56 @@
             <button id="guestbook-open" type="button" aria-controls="guestbook" aria-expanded="false" data-mission-target>방명록</button>
           </div>
         </section>
+        <section class="panel era-exhibit story" data-experience-era="2014" aria-labelledby="story-title" hidden>
+          <header class="exhibit-heading">
+            <h2 id="story-title">스토리 피드</h2>
+            <span>체험용 구성</span>
+          </header>
+          <div class="exhibit-body">
+            <button class="exhibit-action" id="story-open" type="button" aria-controls="story-composer" data-mission-target>글쓰기</button>
+            <section id="story-composer" aria-labelledby="story-composer-title" hidden>
+              <h3 id="story-composer-title">사진으로 글쓰기</h3>
+              <button class="exhibit-action story-photo" id="story-photo" type="button" data-mission-target>
+                <img src="./assets/images/story-coffee.jpg" width="500" height="500" alt="받침에 놓인 커피 한 잔">
+                <span>예시 사진 선택</span>
+              </button>
+              <button class="exhibit-action" id="story-publish" type="button" data-mission-target disabled>올리기</button>
+            </section>
+            <article class="exhibit-result story-post" id="story-post" aria-labelledby="story-post-title" hidden>
+              <h3 id="story-post-title" tabindex="-1">체험용 게시물</h3>
+              <img src="./assets/images/story-coffee.jpg" width="500" height="500" alt="받침에 놓인 커피 한 잔">
+              <p>오늘은 커피 한 잔과 함께 잠깐 쉬어 가요.</p>
+            </article>
+          </div>
+        </section>
+        <section class="panel era-exhibit ai-exhibit" data-experience-era="2026" aria-labelledby="ai-title" hidden>
+          <header class="exhibit-heading">
+            <h2 id="ai-title">대화형 검색</h2>
+            <span>체험용 구성</span>
+          </header>
+          <div class="exhibit-body">
+            <div class="ai-search" id="ai-search">
+              <span>검색</span>
+              <button class="exhibit-action" id="ai-open" type="button" aria-controls="ai-conversation" data-mission-target>AI탭 열기</button>
+            </div>
+            <section id="ai-conversation" aria-labelledby="ai-conversation-title" hidden>
+              <h3 id="ai-conversation-title">AI탭</h3>
+              <button class="exhibit-action ai-question" id="ai-question" type="button" aria-controls="ai-first-answer" data-mission-target>인터넷 박물관에서는 무엇을 볼 수 있나요?</button>
+              <article class="exhibit-result" id="ai-first-answer" aria-labelledby="ai-first-title" hidden>
+                <h4 id="ai-first-title" tabindex="-1">체험용 응답</h4>
+                <p>야후코리아의 디렉터리 탐색, 싸이월드 방명록, 카카오스토리 사진 공유, 네이버 AI탭을 체험할 수 있어요.</p>
+              </article>
+              <div id="ai-follow-up" hidden>
+                <p class="exhibit-label">추천 후속 질문</p>
+                <button class="exhibit-action ai-question" id="ai-follow-question" type="button" aria-controls="ai-follow-answer" data-mission-target>사진 공유를 체험하려면 어느 시대로 가나요?</button>
+              </div>
+              <article class="exhibit-result" id="ai-follow-answer" aria-labelledby="ai-follow-title" hidden>
+                <h4 id="ai-follow-title" tabindex="-1">체험용 후속 응답</h4>
+                <p>2014년 카카오스토리에서 예시 사진을 골라 체험 피드에 글을 올릴 수 있어요.</p>
+              </article>
+            </section>
+          </div>
+        </section>
         <aside class="panel guide" aria-labelledby="guide-title">
           <h2 id="guide-title">미션 가이드</h2>
           <p class="guide-status" role="status">현재 수행할 수 있는 미션이 없습니다.</p>
@@ -162,33 +231,37 @@
       <div class="collection-heading">
         <div class="view-heading">
           <h1 id="collection-title" tabindex="-1">나의 인터넷 유물 수집함</h1>
-          <p class="view-description">수집함 미리보기입니다. 배지 획득과 저장은 준비 중입니다.</p>
+          <p class="view-description">시대별 미션을 완료하면 배지를 하나씩 모을 수 있어요.</p>
         </div>
         <div class="collection-progress">
           <label for="collection-progress">수집 현황 <strong>0/4</strong></label>
           <progress id="collection-progress" value="0" max="4"></progress>
         </div>
       </div>
-      <ul class="card-grid badge-list" aria-label="예정 배지">
+      <ul class="card-grid badge-list" aria-label="시대별 배지">
         <li class="badge-card" data-era="1999">
           <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
-          <h2>1999 인터넷 접속</h2>
-          <p>획득 준비 중</p>
+          <h2 id="badge-1999-title">1999 인터넷 접속</h2>
+          <p class="badge-state">미획득</p>
+          <button type="button" data-badge-mission aria-describedby="badge-1999-title">미션 시작</button>
         </li>
         <li class="badge-card" data-era="2005">
           <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
-          <h2>2005 미니홈피</h2>
-          <p>획득 준비 중</p>
+          <h2 id="badge-2005-title">2005 미니홈피</h2>
+          <p class="badge-state">미획득</p>
+          <button type="button" data-badge-mission aria-describedby="badge-2005-title">미션 시작</button>
         </li>
         <li class="badge-card" data-era="2014">
           <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
-          <h2>2014 모바일 공유</h2>
-          <p>획득 준비 중</p>
+          <h2 id="badge-2014-title">2014 모바일 공유</h2>
+          <p class="badge-state">미획득</p>
+          <button type="button" data-badge-mission aria-describedby="badge-2014-title">미션 시작</button>
         </li>
         <li class="badge-card" data-era="2026">
           <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
-          <h2>2026 AI 검색</h2>
-          <p>획득 준비 중</p>
+          <h2 id="badge-2026-title">2026 AI 검색</h2>
+          <p class="badge-state">미획득</p>
+          <button type="button" data-badge-mission aria-describedby="badge-2026-title">미션 시작</button>
         </li>
       </ul>
     </section>
