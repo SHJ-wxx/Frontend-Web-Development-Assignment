@@ -528,6 +528,127 @@ button {
   font-size: 16px;
 }
 
+.has-mission .guide {
+  align-self: start;
+}
+
+.minihome {
+  align-self: start;
+  padding: 16px;
+  background: #f6eee7;
+}
+
+.minihome-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #753f33;
+}
+
+.minihome-header span {
+  font-size: 0.8125rem;
+}
+
+.minihome-body {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+}
+
+.minihome-profile, .minihome-content {
+  padding: 14px;
+  border: 1px solid #e5cfc5;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.minihome-profile {
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.minihome-profile .era-art {
+  min-height: 68px;
+  border-radius: 4px;
+}
+
+.minihome-content {
+  min-height: 112px;
+}
+
+.minihome h3 {
+  color: #753f33;
+  font-size: 1rem;
+}
+
+.minihome button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid #a46f5e;
+  border-radius: 5px;
+  background: #fffaf6;
+  color: #753f33;
+  font-weight: 700;
+}
+
+#guestbook-open[aria-expanded="true"] {
+  border-color: #753f33;
+  background: #753f33;
+  color: #fff;
+  cursor: default;
+}
+
+#guestbook-form {
+  display: grid;
+  justify-items: start;
+  margin-top: 10px;
+}
+
+.minihome input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid #a46f5e;
+  border-radius: 5px;
+  font: inherit;
+  color: var(--ink);
+}
+
+.minihome input, #guestbook-submit {
+  margin-top: 8px;
+}
+
+.minihome .mission-target {
+  border: 2px dashed #9b3c23;
+}
+
+.minihome .guestbook-error {
+  margin: 0;
+  color: #942b23;
+  font-size: 0.875rem;
+}
+
+.minihome .guestbook-error:not(:empty) {
+  margin-top: 8px;
+}
+
+.guestbook-entry {
+  margin-top: 10px;
+  padding: 12px;
+  border-left: 3px solid #a46f5e;
+  background: #fffaf6;
+}
+
+.guestbook-entry h4 {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
 .collection-heading {
   display: flex;
   align-items: center;
@@ -589,6 +710,32 @@ button {
 
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .minihome-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .minihome-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    text-align: left;
+  }
+
+  .minihome-profile .era-art {
+    flex: 0 0 48px;
+    min-height: 42px;
+  }
+
+  .minihome-profile .era-symbol {
+    transform: scale(0.65);
+  }
+
+  .minihome-content {
+    grid-area: 2 / 1 / auto / -1;
+    min-height: 72px;
   }
 }
 
@@ -673,6 +820,15 @@ button {
 
   .experience-art {
     min-height: 126px;
+  }
+
+  .has-mission .guide {
+    grid-row: 1;
+    padding: 16px;
+  }
+
+  .has-mission .guide-status {
+    margin-block: 8px 12px;
   }
 
   .collection-heading {

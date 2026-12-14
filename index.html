@@ -109,15 +109,46 @@
         <p class="view-description" id="experience-summary"></p>
       </div>
       <div class="experience-grid">
-        <section class="panel" aria-labelledby="preview-title">
+        <section class="panel" id="experience-preview" aria-labelledby="preview-title">
           <div class="era-art experience-art" id="experience-art" aria-hidden="true"><span class="era-symbol"></span></div>
           <div class="panel-body">
             <h2 id="preview-title">체험 준비 중</h2>
           </div>
         </section>
+        <section class="panel minihome" data-experience-era="2005" aria-labelledby="minihome-title" hidden>
+          <header class="minihome-header">
+            <h2 id="minihome-title">미니홈피</h2>
+            <span>체험용 화면</span>
+          </header>
+          <div class="minihome-body">
+            <div class="minihome-profile">
+              <span class="era-art" data-era="2005" aria-hidden="true"><span class="era-symbol"></span></span>
+              <p>기록관의 미니홈피</p>
+            </div>
+            <div class="minihome-content">
+              <div id="minihome-welcome">
+                <h3>어서 오세요!</h3>
+              </div>
+              <section id="guestbook" aria-labelledby="guestbook-title" hidden>
+                <h3 id="guestbook-title">방명록</h3>
+                <form id="guestbook-form" autocomplete="off">
+                  <label for="guestbook-message">인사말</label>
+                  <input id="guestbook-message" type="text" autocomplete="off" aria-describedby="guestbook-error" data-mission-target>
+                  <p id="guestbook-error" class="guestbook-error" role="alert"></p>
+                  <button id="guestbook-submit" type="submit" data-mission-target>등록</button>
+                </form>
+                <article class="guestbook-entry" id="guestbook-entry" aria-labelledby="guestbook-entry-title" hidden>
+                  <h4 id="guestbook-entry-title" tabindex="-1">체험용 방명록 글</h4>
+                  <p></p>
+                </article>
+              </section>
+            </div>
+            <button id="guestbook-open" type="button" aria-controls="guestbook" aria-expanded="false" data-mission-target>방명록</button>
+          </div>
+        </section>
         <aside class="panel guide" aria-labelledby="guide-title">
           <h2 id="guide-title">미션 가이드</h2>
-          <p class="guide-status">현재 수행할 수 있는 미션이 없습니다.</p>
+          <p class="guide-status" role="status">현재 수행할 수 있는 미션이 없습니다.</p>
           <h3>시대 배경</h3>
           <p id="guide-context"></p>
         </aside>
