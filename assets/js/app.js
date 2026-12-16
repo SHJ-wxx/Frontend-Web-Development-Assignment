@@ -117,6 +117,13 @@ window.jQuery?.(function ($) {
   const $navButtons = $(".main-nav [data-view-target]");
   const $eraCards = $("[data-era-select]");
   const $badgeCards = $(".badge-card");
+  const $celebration = $("#badge-celebration");
+  const $singleBadge = $celebration.find(".badge-celebration__single");
+  const $celebrationSet = $celebration.find(".badge-celebration__set");
+  const burstDirections = [
+    [-28, -46], [4, -55], [35, -40], [55, -19], [57, 10], [42, 37],
+    [12, 49], [-17, 45], [-42, 32], [-55, 8], [-51, -22], [-15, -28]
+  ];
   const $storageStatus = $(".storage-status");
   const $experiences = $("[data-experience-era]");
   const $guideStatus = $(".guide-status");
@@ -237,7 +244,10 @@ window.jQuery?.(function ($) {
   });
 
   reducedMotion.addEventListener("change", function (event) {
-    if (event.matches) $conditionsPanel.finish();
+    if (event.matches) {
+      $conditionsPanel.finish();
+      finishCelebration();
+    }
   });
 
   function renderCollection() {
@@ -258,14 +268,17 @@ window.jQuery?.(function ($) {
     $storageStatus.text("배지 저장소를 사용할 수 없어요. 이 페이지에서 계속 모을 수 있어요. 새로고침하거나 페이지를 닫으면 일부 배지가 사라질 수 있어요.");
   }
 
+  function readStoredBadges(storage) {
+    for (const eraId of Object.keys(missionGuides)) {
+      if (storage.getItem(badgeStoragePrefix + eraId) === badgeEarnedValue) {
+        earnedBadges.add(eraId);
+      }
+    }
+  }
+
   function restoreBadges() {
     try {
-      const storage = window.localStorage;
-      for (const eraId of Object.keys(missionGuides)) {
-        if (storage.getItem(badgeStoragePrefix + eraId) === badgeEarnedValue) {
-          earnedBadges.add(eraId);
-        }
-      }
+      readStoredBadges(window.localStorage);
     } catch {
       showStorageWarning();
     }
@@ -273,26 +286,93 @@ window.jQuery?.(function ($) {
   }
 
   function awardBadge(eraId) {
-    if (earnedBadges.has(eraId)) return "";
+    if (earnedBadges.has(eraId)) return false;
 
-    earnedBadges.add(eraId);
-    let newlyEarned = true;
+    let newlyEarned = false;
     try {
       const storage = window.localStorage;
-      const key = badgeStoragePrefix + eraId;
-      if (storage.getItem(key) === badgeEarnedValue) {
-        newlyEarned = false;
-      } else {
-        storage.setItem(key, badgeEarnedValue);
+      // Incorporate awards from another tab even if its storage event is still queued.
+      readStoredBadges(storage);
+      if (!earnedBadges.has(eraId)) {
+        newlyEarned = true;
+        earnedBadges.add(eraId);
+        storage.setItem(badgeStoragePrefix + eraId, badgeEarnedValue);
       }
     } catch {
+      newlyEarned ||= !earnedBadges.has(eraId);
+      earnedBadges.add(eraId);
       showStorageWarning();
     }
     renderCollection();
-    return newlyEarned ? $badgeCards.filter('[data-era="' + eraId + '"]').find("h2").text() : "";
+    return newlyEarned;
   }
 
-  function showMissionStep(step, badgeName = "") {
+  window.addEventListener("storage", function (event) {
+    if (event.key?.startsWith(badgeStoragePrefix) && event.newValue === badgeEarnedValue) {
+      restoreBadges();
+    }
+  });
+
+  function finishCelebration() {
+    $celebration.removeClass("is-playing").find(".badge-pixels").remove();
+  }
+
+  function addPixelBurst($anchor, extraClass = "") {
+    const $burst = $("<span>", { class: "badge-pixels " + extraClass, "aria-hidden": "true" });
+    burstDirections.forEach(([x, y], index) => {
+      $("<i>", { class: !extraClass && index % 3 === 0 ? "badge-pixel is-star" : "badge-pixel" })
+        .css({ "--pixel-x": x, "--pixel-y": y })
+        .appendTo($burst);
+    });
+    $anchor.append($burst);
+  }
+
+  function showCelebration(result, $awardedCard, badgeName, progress, collectionComplete) {
+    const title = collectionComplete ? "배지 4개를 모두 모았어요" : "배지 획득";
+    $celebration.toggleClass("badge-celebration--complete", collectionComplete)
+      .attr("data-era", activeEra);
+    $("#badge-celebration-title").text(title);
+    $celebration.find(".badge-celebration__name")
+      .text(collectionComplete ? `마지막 획득 · ${badgeName}` : badgeName);
+    $celebration.find(".badge-celebration__count").text(progress);
+    $celebration.find(".badge-celebration__button").prop("hidden", !collectionComplete);
+    $celebrationSet.empty().prop("hidden", !collectionComplete);
+    $singleBadge.empty().prop("hidden", collectionComplete);
+
+    if (collectionComplete) {
+      $badgeCards.each(function (index) {
+        const $card = $(this);
+        const era = $card.attr("data-era");
+        const $tile = $("<li>", { "data-era": era })
+          .toggleClass("is-last", era === activeEra)
+          .css("--badge-order", index);
+        const $art = $("<span>", { class: "badge-celebration__art" })
+          .append($card.find(".badge-image").clone());
+        $tile.append($art, $("<span>").text($card.find("h2").text())).appendTo($celebrationSet);
+      });
+      if (!reducedMotion.matches) {
+        addPixelBurst($celebration, "badge-pixels--left");
+        addPixelBurst($celebration, "badge-pixels--right");
+      }
+    } else {
+      $singleBadge.append($awardedCard.find(".badge-image").clone());
+      if (!reducedMotion.matches) addPixelBurst($singleBadge);
+    }
+
+    $celebration.insertAfter(result)
+      .toggleClass("is-playing", !reducedMotion.matches)
+      .prop("hidden", false);
+  }
+
+  $celebration.on("animationend", function (event) {
+    if (event.originalEvent.animationName === "badge-pixel-scatter") finishCelebration();
+  });
+  window.addEventListener("pagehide", finishCelebration);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) finishCelebration();
+  });
+
+  function showMissionStep(step, awardMessage = "") {
     if (missionStep === step) return;
 
     missionStep = step;
@@ -302,7 +382,7 @@ window.jQuery?.(function ($) {
     if ($guideContext.text() !== context) {
       $guideContext.text(context);
     }
-    $guideStatus.text(badgeName ? `${message} ‘${badgeName}’ 배지를 획득했어요.` : message);
+    $guideStatus.text(awardMessage ? `${message} ${awardMessage}` : message);
     $missionTargets.removeClass("mission-target");
     if (instruction?.target) {
       $missionTargets.filter(instruction.target).addClass("mission-target");
@@ -314,8 +394,19 @@ window.jQuery?.(function ($) {
   }
 
   function completeMission(resultTitle) {
-    showMissionStep("complete", awardBadge(activeEra));
-    $(resultTitle)[0].focus();
+    const resultHeading = $(resultTitle)[0];
+    if (awardBadge(activeEra)) {
+      const $awardedCard = $badgeCards.filter('[data-era="' + activeEra + '"]');
+      const badgeName = $awardedCard.find("h2").text();
+      const collectionComplete = earnedBadges.size === $badgeCards.length;
+      const progress = `${earnedBadges.size}/${$badgeCards.length}`;
+      const completeMessage = collectionComplete ? " 배지 4개를 모두 모았어요." : "";
+      showMissionStep("complete", `‘${badgeName}’ 배지를 획득했어요. 수집 현황 ${progress}.${completeMessage}`);
+      showCelebration(resultHeading.parentElement, $awardedCard, badgeName, progress, collectionComplete);
+    } else {
+      showMissionStep("complete");
+    }
+    resultHeading.focus();
   }
 
   function resetDirectory() {
@@ -361,6 +452,8 @@ window.jQuery?.(function ($) {
   function resetActiveMission() {
     if (!activeEra) return;
 
+    finishCelebration();
+    $celebration.prop("hidden", true);
     missionResets[activeEra]();
     resetReferences();
     activeEra = null;
@@ -451,6 +544,8 @@ window.jQuery?.(function ($) {
   $("#diary-home").on("click", function () {
     if (!isMissionStep("2005", "write", "register", "complete")) return;
 
+    finishCelebration();
+    $celebration.prop("hidden", true);
     resetGuestbook();
     showMissionStep("open");
     $guestbookOpen[0].focus();
