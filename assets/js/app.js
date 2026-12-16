@@ -6,42 +6,108 @@ if (!window.jQuery) {
 }
 
 window.jQuery?.(function ($) {
-  const eraContexts = {
-    "1999": "야후코리아는 웹사이트 링크를 주제별로 묶은 디렉터리를 제공했습니다. 이용자는 관심 있는 분류를 따라 사이트를 찾을 수 있었습니다.",
-    "2005": "싸이월드 미니홈피의 방명록은 방문자가 짧은 글로 인사와 안부를 남기던 공간이었습니다.",
-    "2014": "카카오스토리는 사진과 글로 일상을 공유하는 모바일 SNS였습니다. 2014년 초에 앱 2.0이 공개됐습니다.",
-    "2026": "2026년 6월 정식 공개된 네이버 AI탭은 검색창에서 시작하는 대화형 검색 서비스입니다. 답변을 읽고 후속 질문으로 탐색을 이어갈 수 있습니다."
-  };
   const greeting = "안녕하세요!";
   const missionGuides = {
     "1999": {
-      open: { message: "‘주제별 디렉터리 열기’를 누르세요.", target: "#directory-open" },
-      choose: { message: "생활 분류에서 ‘동네 도서관 안내’를 선택하세요.", target: "#directory-goal" },
-      retry: { message: "다른 예시의 상세를 열었어요. 생활 분류에서 ‘동네 도서관 안내’를 선택하세요.", target: "#directory-goal" },
-      complete: { message: "1999년 미션 완료. 동네 도서관 안내의 상세를 열었어요." }
+      open: {
+        message: "‘주제별 디렉터리 열기’를 누르세요.",
+        target: "#directory-open",
+        context: "1999년 10월 야후코리아는 검색창 아래에 14개 주제를 두 열로 나란히 보여 줬어요."
+      },
+      choose: {
+        message: "참고자료에서 ‘동네 도서관 안내’를 여세요.",
+        target: "#directory-goal",
+        context: "당시 ‘참고자료’ 밑에는 도서관, 사전, 전화번호처럼 필요한 정보를 찾는 분류가 모여 있었어요."
+      },
+      retry: {
+        message: "다른 항목을 열었어요. ‘동네 도서관 안내’를 찾아보세요.",
+        target: "#directory-goal",
+        context: "사이트를 찾을 때는 큰 주제 아래의 작은 분류가 단서였어요. 도서관은 ‘참고자료’에서 찾았죠."
+      },
+      complete: {
+        message: "1999년 미션 완료. 도서관 상세를 열었어요.",
+        context: "한 달 뒤인 11월 18일, 야후코리아는 디렉터리 분류를 가나다순으로 바꿨어요."
+      }
     },
     "2005": {
-      open: { message: "미니홈피에서 ‘방명록’을 여세요.", target: "#guestbook-open" },
-      write: { message: `인사말 칸에 ‘${greeting}’를 입력하세요.`, target: "#guestbook-message" },
-      register: { message: "‘등록’을 눌러 인사를 남기세요.", target: "#guestbook-submit" },
-      complete: { message: "2005년 미션 완료. 방명록에 인사를 남겼어요." }
+      open: {
+        message: "미니홈피에서 ‘방명록’을 여세요.",
+        target: "#guestbook-open",
+        context: "미니홈피 주인은 스킨으로 화면을 꾸미고 가구와 소품을 골라 미니룸에 자기 취향을 담았어요."
+      },
+      write: {
+        message: `인사말 칸에 ‘${greeting}’를 입력하세요.`,
+        target: "#guestbook-message",
+        context: "친구의 미니홈피에 들른 사람은 방명록에 짧은 글로 인사와 안부를 남겼어요."
+      },
+      register: {
+        message: "‘등록’을 눌러 인사를 남기세요.",
+        target: "#guestbook-submit",
+        context: "방문자가 남긴 인사는 주인의 미니홈피에 방명록 게시물로 올라갔어요. 짧은 글로도 다녀갔다는 흔적을 남길 수 있었죠."
+      },
+      complete: {
+        message: "2005년 미션 완료. 방명록에 인사를 남겼어요.",
+        context: "2004년 말에는 글로 인사를 남기던 방명록에 음성 기능도 추가됐어요. 휴대폰으로 목소리를 녹음해 안부를 전할 수 있었죠."
+      }
     },
     "2014": {
-      open: { message: "스토리 피드에서 ‘글쓰기’를 여세요.", target: "#story-open" },
-      choose: { message: "커피 사진이 있는 ‘예시 사진 선택’을 누르세요.", target: "#story-photo" },
-      publish: { message: "‘올리기’를 눌러 사진과 글을 체험 피드에 남기세요.", target: "#story-publish" },
-      complete: { message: "2014년 미션 완료. 체험 피드에 사진과 글을 남겼어요." }
+      open: {
+        message: "소식에서 ‘글쓰기’를 여세요.",
+        target: "#story-open",
+        context: "2014년 1월 앱 2.0에서는 친구의 글을 읽다가 ‘소식’에서 바로 반응을 남길 수 있었어요."
+      },
+      choose: {
+        message: "‘예시 사진 선택’을 눌러 커피 사진을 담으세요.",
+        target: "#story-photo",
+        context: "카카오스토리에서는 글과 사진, 동영상으로 일상을 나눴어요. 앱에서 글을 쓰거나 사진을 고를 수 있었죠."
+      },
+      publish: {
+        message: "사진과 글을 확인하고 ‘올리기’를 누르세요.",
+        target: "#story-publish",
+        context: "사진과 글을 함께 올리면 친구들이 소식에서 그날의 이야기를 읽고 느낌을 남길 수 있었어요."
+      },
+      complete: {
+        message: "2014년 미션 완료. 새 글이 소식 맨 위에 올라왔어요.",
+        context: "내가 올린 스토리는 앱 2.0의 ‘내스토리’에서 시간순으로 보거나 사진만 모아 볼 수 있었어요."
+      }
     },
     "2026": {
-      open: { message: "검색 영역에서 ‘AI탭 열기’를 누르세요.", target: "#ai-open" },
-      ask: { message: "‘인터넷 박물관에서는 무엇을 볼 수 있나요?’를 선택하세요.", target: "#ai-question" },
-      follow: { message: "미션 진행 중. 첫 답변을 읽고 ‘사진 공유를 체험하려면 어느 시대로 가나요?’를 선택하세요.", target: "#ai-follow-question" },
-      complete: { message: "2026년 미션 완료. 추천 후속 질문의 답변까지 확인했어요." }
+      open: {
+        message: "검색창에서 ‘AI탭 열기’를 누르세요.",
+        target: "#ai-open",
+        context: "2026년 6월 정식 공개된 AI탭은 네이버의 PC와 모바일 검색창에서 바로 시작할 수 있었어요."
+      },
+      ask: {
+        message: "인터넷 박물관에 관한 추천 질문을 선택하세요.",
+        target: "#ai-question",
+        context: "AI탭의 시작 화면에는 직접 묻는 입력창과 탐색을 시작할 수 있는 추천 질문이 함께 나왔어요."
+      },
+      follow: {
+        message: "미션 진행 중. 첫 답변을 읽고 사진 공유에 관한 후속 질문을 선택하세요.",
+        target: "#ai-follow-question",
+        context: "검색 결과에서 답변과 관련된 질문을 고르면 같은 대화에서 주제를 좁혀 갈 수 있었어요."
+      },
+      complete: {
+        message: "2026년 미션 완료. 후속 답변을 확인했어요.",
+        context: "AI탭은 앞선 대화를 바탕으로 답변을 이어 가고, 답변과 연결된 출처도 확인할 수 있게 했어요."
+      }
     }
   };
   const directoryDescriptions = {
+    arts: "동네 골목의 풍경을 필름 사진으로 소개합니다.",
+    press: "학생 기자들이 만든 주간 소식지입니다.",
+    jobs: "직업별 인터뷰와 취업 준비 자료를 모았습니다.",
+    travel: "기차역마다 들를 만한 여행지를 소개합니다.",
+    web: "처음 배우는 HTML과 개인 홈페이지 꾸미기 강좌입니다.",
+    library: "도서 대출 방법과 독서 모임을 소개하는 가상의 도서관 안내입니다.",
+    school: "학교 행사와 동아리 활동을 안내합니다.",
+    town: "지역의 명소와 교통편을 모았습니다.",
+    film: "주말에 함께 본 영화의 감상평을 나눕니다.",
     stargazing: "별자리를 찾아보고 밤하늘 관측 계획을 나누는 가상의 모임입니다.",
-    library: "도서 대출 방법과 독서 모임을 소개하는 가상의 도서관 안내입니다."
+    law: "일상에서 만나는 법률 용어를 풀이합니다.",
+    language: "여러 지역의 사투리와 그 뜻을 정리합니다.",
+    walk: "동네 공원과 산책로 정보를 나눕니다.",
+    people: "동네에서 만난 이웃들의 인터뷰를 담았습니다."
   };
   const badgeStoragePrefix = "k-web-archive:badges:v1:";
   const badgeEarnedValue = "1";
@@ -54,6 +120,7 @@ window.jQuery?.(function ($) {
   const $storageStatus = $(".storage-status");
   const $experiences = $("[data-experience-era]");
   const $guideStatus = $(".guide-status");
+  const $guideContext = $("#guide-context");
   const $missionTargets = $("[data-mission-target]");
   const $directoryEntries = $("[data-directory-entry]");
   const $guestbookOpen = $("#guestbook-open");
@@ -231,6 +298,10 @@ window.jQuery?.(function ($) {
     missionStep = step;
     const instruction = missionGuides[activeEra]?.[step];
     const message = instruction?.message ?? "현재 수행할 수 있는 미션이 없습니다.";
+    const context = instruction?.context ?? "";
+    if ($guideContext.text() !== context) {
+      $guideContext.text(context);
+    }
     $guideStatus.text(badgeName ? `${message} ‘${badgeName}’ 배지를 획득했어요.` : message);
     $missionTargets.removeClass("mission-target");
     if (instruction?.target) {
@@ -249,12 +320,15 @@ window.jQuery?.(function ($) {
 
   function resetDirectory() {
     $("#directory-open").attr("aria-expanded", "false").prop("disabled", false);
-    $("#directory-list, #directory-detail").prop("hidden", true);
+    $("#directory-detail").prop("hidden", true);
+    $(".topic").prop("disabled", false);
+    $directoryEntries.prop("hidden", true);
     $("#directory-detail-title, #directory-detail-copy").empty();
     $directoryEntries.prop("disabled", false);
   }
 
   function resetGuestbook() {
+    $("#diary-home").prop("disabled", true);
     $guestbookOpen.attr("aria-expanded", "false").prop("disabled", false);
     $("#minihome-welcome").prop("hidden", false);
     $guestbook.prop("hidden", true);
@@ -265,7 +339,7 @@ window.jQuery?.(function ($) {
   }
 
   function resetStory() {
-    $("#story-open").prop("hidden", false);
+    $("#story-open, #story-feed").prop("hidden", false);
     $("#story-composer, #story-post").prop("hidden", true);
     $storyPhoto.prop("disabled", false).find("span").text("예시 사진 선택");
     $storyPublish.prop("disabled", true);
@@ -328,7 +402,6 @@ window.jQuery?.(function ($) {
     $("#experience-year").text(eraId);
     $("#experience-title").text($card.find(".era-name").text());
     $("#experience-summary").text($card.find(".era-summary").text());
-    $("#guide-context").text(eraContexts[eraId]);
     $experiences.not($experience).prop("hidden", true);
     $experience.prop("hidden", false);
     showMissionStep("open");
@@ -347,13 +420,15 @@ window.jQuery?.(function ($) {
     }
   });
 
-  $("#directory-open").on("click", function () {
+  $("#directory-open, .topic").on("click", function () {
     if (!isMissionStep("1999", "open")) return;
 
-    $("#directory-list").prop("hidden", false);
-    $(this).attr("aria-expanded", "true").prop("disabled", true);
+    $("#directory-open").attr("aria-expanded", "true").prop("disabled", true);
+    $(".topic").prop("disabled", true);
+    $directoryEntries.prop("hidden", false);
     showMissionStep("choose");
-    $("#directory-goal")[0].focus();
+    const entry = $(this).siblings("[data-directory-entry]")[0];
+    (entry || document.getElementById("directory-goal")).focus();
   });
 
   $directoryEntries.on("click", function () {
@@ -369,12 +444,22 @@ window.jQuery?.(function ($) {
       completeMission("#directory-detail-title");
     } else {
       showMissionStep("retry");
+      $("#directory-goal")[0].focus();
     }
+  });
+
+  $("#diary-home").on("click", function () {
+    if (!isMissionStep("2005", "write", "register", "complete")) return;
+
+    resetGuestbook();
+    showMissionStep("open");
+    $guestbookOpen[0].focus();
   });
 
   $guestbookOpen.on("click", function () {
     if (!isMissionStep("2005", "open")) return;
 
+    $("#diary-home").prop("disabled", false);
     $("#minihome-welcome").prop("hidden", true);
     $guestbook.prop("hidden", false);
     $guestbookOpen.attr("aria-expanded", "true").prop("disabled", true);
@@ -415,7 +500,7 @@ window.jQuery?.(function ($) {
   $("#story-open").on("click", function () {
     if (!isMissionStep("2014", "open")) return;
 
-    $(this).prop("hidden", true);
+    $("#story-open, #story-feed").prop("hidden", true);
     $("#story-composer").prop("hidden", false);
     showMissionStep("choose");
     $storyPhoto[0].focus();
@@ -434,7 +519,7 @@ window.jQuery?.(function ($) {
     if (!isMissionStep("2014", "publish")) return;
 
     $("#story-composer").prop("hidden", true);
-    $("#story-post").prop("hidden", false);
+    $("#story-feed, #story-post").prop("hidden", false);
     completeMission("#story-post-title");
   });
 

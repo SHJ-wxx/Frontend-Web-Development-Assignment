@@ -135,6 +135,126 @@
 - **정적 점검** · `node --check assets/js/app.js`, `git diff --check`, HTML ID 중복과 참조 59개, 상대 자산 경로 5개의 대소문자, JSON 네 레코드의 형식과 출처 목록 일치 여부를 확인했다.
 - **Pages와 Git** · JSON도 HTML 문서 기준 상대 경로로 제공되므로 프로젝트 하위 URL에서 파일이 함께 배포되면 별도 서버 설정 없이 사용할 수 있다. Pages 홈의 HTTP 200은 현행 버전의 접근 확인이며 5단계 배포 검증은 위 T5-05에 남겼다. 로컬 커밋 이력에서 `841d54a`, `402572d`, `a572c9a`를 확인했다. 스테이징·커밋·푸시·이력·브랜치·배포 설정 변경은 없었다. 추천 커밋 메시지는 `참고 자료 조회와 배지 조건 안내 추가`다.
 
+## 2026-12-16 · 6단계 싸이월드 체험 보완
+
+- **화면** · [2005년 체험 HTML](../index.html)과 [전시 화면 CSS](../assets/css/styles.css)에 예시 방문자 수, 기록관지기 프로필, 미니룸과 방명록 버튼을 배치했다. 모바일에서는 프로필과 버튼을 위에 두고 미니룸 또는 방명록이 아래에 펼쳐진다. 방문자 수, 프로필, 그림, 폼은 체험용 구성이다. [역사 자료와 자산 출처](SOURCES.md#2005-싸이월드)
+- **가이드** · [미션 스크립트](../assets/js/app.js)의 2005년 단계 데이터에 미니룸 꾸미기, 안부 글, 게시, 음성 방명록 맥락을 추가했다. jQuery가 기존 미션 단계 전환에서 안내와 시대 배경을 갱신한다. 재진입하면 방문 단계부터 시작하고, 입력이 바뀌어 등록 조건을 벗어나면 입력 단계의 안내와 강조가 돌아온다.
+- **환경** · Windows Chrome 158.0.8127.108에서 로컬 Node 정적 HTTP 서버의 루트와 `/Frontend-Web-Development-Assignment/`에서 실행했다. 1440×900에서 키보드, 390×844에서 터치 에뮬레이션을 사용했다. 320·700·841px에서도 방문 화면과 방명록의 가로 넘침을 확인했다. 수동 재현은 저장소에서 `py -m http.server 8000 --bind 127.0.0.1`로 실행한 뒤 2005년 카드를 열면 된다.
+
+| 항목 | 결과 | 재현과 관찰 |
+| --- | --- | --- |
+| T6-01 | 통과 | 2005년 카드를 열어 프로필과 미니룸을 확인했다. WebP는 두 경로에서 HTTP 200으로 로드됐고 디코딩된 이미지 너비는 900px이었다. 확인한 화면 너비에서 컨트롤이 잘리지 않았다. |
+| T6-02 / T2-01~03 | 통과 | 방문, 입력, 등록 대기, 등록 완료에서 네 역사 문구와 대상 강조를 대조했다. 빈 값·공백·느낌표 누락에는 오류가 보였고 입력 표시가 유지됐다. 정확한 문구에 앞뒤 공백을 넣어 등록하면 글 한 건이 보였고 반복 제출에도 글이 늘지 않았다. 입력과 결과 제목으로 초점이 이동했다. |
+| T6-03 | 통과 | 수집함의 미획득 카드로 들어가 `0/4 → 1/4`를 확인했다. 새로고침으로 복원했고 재완료에도 `1/4`가 유지됐다. 세 시대 미션을 완료해 `4/4`를 확인했다. 참고 자료 요청과 조건 펼침도 동작했다. 미션 입력의 전송은 없었고 등록 뒤에는 배지 키와 값만 저장됐다. |
+| 정적 파일 | 통과 | `node --check assets/js/app.js`, `git diff --check`, 콘솔 경고·오류와 리소스 실패 0건을 확인했다. |
+| 공개 Pages의 이번 변경, 모바일 실기기, 스크린 리더 실청취 | 미검증 | 이번 변경은 로컬에서 검증했다. Chrome의 키보드와 터치 에뮬레이션을 사용했다. |
+
+- **AI 활용** · Codex로 구현과 브라우저 검증을 수행하고, 내장 ImageGen으로 미니룸 삽화를 제작했다. 화면에서 구도가 보이는지 확인한 뒤 900×600 WebP로 저장했다. [저장한 삽화](../assets/images/cyworld-miniroom.webp)
+- **미니룸 생성 프롬프트** · Original 3:2 landscape raster illustration for a Korean web history exhibit, evoking a mid-2000s personal homepage's customizable miniature room. Isometric cutaway pixel-art reading nook, coarse visible square pixels, crisp stepped edges, small restrained pastel palette. Warm wood floor, muted blue-green and cream walls, apricot chair, bookshelf and a small potted plant. Entire tiny room centered and framed loosely by a flat pale blue-green background. Simple readable silhouettes at 300 CSS pixels. No text, letters, trademarks, UI, people, screenshot, watermark, or replica of any historical artwork.
+
+## 2026-12-16 · 7단계 네 시대 전시 화면
+
+[변경 전후 및 단계별 캡처 47장](screens/README.md) · [출처와 자산 사용 범위](SOURCES.md) · [검증 기준](TEST_PLAN.md#7단계--네-시대-전시-화면)
+
+**출발점과 구현** · 시작 시 수정된 HTML·CSS·JS와 문서 4개, 미추적 `cyworld-miniroom.webp`를 포함한 작업 트리에서 먼저 캡처했다. 390·1440px에서 변경 전 네 미션과 4/4 복원을 확인했다. 2005 → 1999 → 2014 → 2026 순으로 각 시대를 수정하고 두 URL과 세 폭에서 브라우저 검증을 마친 뒤 다음 시대에 착수했다.
+
+- [HTML](../index.html)과 [스타일](../assets/css/styles.css)에서 전시만 너비 96%로 바꿨다. 제목 옆에 자료 조회를 두고, 상단 가이드의 할 일과 역사 문구를 하나의 라이브 영역으로 묶었다. [JS](../assets/js/app.js)의 `showMissionStep()`이 네 시대의 단계별 문구와 점선 대상을 교체한다. jQuery 클릭·입력·제출 처리와 결과 표시 뒤 `completeMission()` 호출, 기존 배지 저장·복원 코드와 JSON 조회 경로를 유지했다.
+- **2005** · C05-1~3, C05-5에서 확인한 역할과 화면을 바탕으로 프로필, 방문 수, 최근 소식, 미니룸과 탭을 배치했다. 직접 그린 `diary-cat.svg`와 기존 미니룸을 사용했다. 방명록은 본문만 교체하며 미니홈피의 홈으로 돌아가면 작성 상태를 비운다.
+- **1999** · Y99-4의 10월 분류 14개와 뉴스 열을 반영했다. 디렉터리 열기 또는 주제명 클릭으로 분류별 가상 사이트를 표시한다. Y99-2의 11월 개편은 완료 가이드에만 설명한다. 실물 자료를 확인해 목표 위치를 기존 예시 ‘생활’에서 ‘참고자료’로 옮겼다. 완료 키 `library`는 유지했다.
+- **2014** · K14-1의 앱 2.0 ‘소식’ 흐름과 K14-2의 사진·글 공유 기능을 반영했다. CC0 사진 두 장을 초기 피드에 사용했다. 사진 선택 전에는 올리기가 비활성이고 게시 후 작성 영역을 닫고 기존 두 글 앞에 새 글을 보여 준다. 전시 전체에는 상단 바와 배경을 사용하고 세로 피드 폭은 최대 650px로 제한했다.
+- **2026** · N26-1~2의 검색 진입, PC와 모바일의 추천 질문 위치, 답변과 관련 자료, 후속 질문을 참고했다. 입력창 자리는 체험 안내로 대체했다. 첫 답변과 후속 답변은 고정 문구다.
+
+**환경과 재현** · Windows, Chrome 158.0.8127.108 헤드리스, Playwright Core 1.62.1, Node 정적 HTTP 서버. 저장소 루트를 `http://127.0.0.1:8386/`와 `http://127.0.0.1:8386/Frontend-Web-Development-Assignment/`에 매핑했다. 390×844 터치 에뮬레이션·1440×900·1920×1080에서 아래 절차를 반복했다. [수동 실행](../README.md#로컬에서-실행)도 가능하다. 저장소 밖 로컬 증거 폴더 `kweb/`의 `check.cjs all`, `keyboard.cjs`, `extra.cjs`, `verify.cjs`를 프로젝트 루트에서 Node로 각각 실행했다. 테스트용 Playwright Core·Sharp는 Codex 런타임의 모듈 경로에서 불러왔다. `results.txt`, `keyboard.txt`, `extra.txt`와 `compare.html`, `screens/` 원본 PNG는 로컬 증거이며 배포에 사용하지 않는다.
+
+| 뷰포트 | 변경 전 실제 체험 폭 | 변경 후 네 시대 공통 폭 | 첫 조작 버튼 하단 위치 범위 |
+| --- | --- | --- | --- |
+| 390×844 | 358px | 374.39px | 228~436px |
+| 1440×900 | 692.94px, 2014년 430px | 1382.39px | 199~448px |
+| 1920×1080 | 변경 전 미측정 | 1843.19px | 199~476px |
+
+**통과** · 너비는 박물관 컨테이너와 가이드를 제외하고 보이는 각 `[data-experience-era]`의 `getBoundingClientRect().width`를 읽었다. 두 주소의 측정값은 같았다.
+
+| 테스트 | 실제 절차와 결과 |
+| --- | --- |
+| T7-01~03, T1-01~03 | 각 카드와 복귀, 수집함, 제목 초점 및 Tab·Shift+Tab·Enter·Space 조작을 확인했다. 홈·빈 수집함의 390·1440px 전후 PNG SHA-256이 각각 일치했다. 320·360·390·640·761·820·881·1024·1440·1920px에서 네 시대 단계별 가로 넘침과 잘린 버튼·입력칸 0건이다. |
+| T2-01~03, T6-01~03 | 방문 → 입력 → 등록 → 완료의 문구와 강조를 대조했다. 빈 값, 공백, 오답, 느낌표 삭제 시 완료되지 않았다. 앞뒤 공백이 있는 정답을 등록하고 제출을 세 번 더 시도해도 고정 글 1건이었다. 홈 탭과 재진입에서 입력이 비었다. |
+| T3-01 | 디렉터리 열기와 주제명 진입을 각각 확인했다. 별빛 관측 모임을 포함한 나머지 13개 상세는 미완료로 유지됐다. 동네 도서관 안내 상세가 표시되면서만 지급됐다. |
+| T3-02 | 사진 선택 전에 강제로 클릭 이벤트를 보내도 게시되지 않았다. 선택 후 올리면 첫 번째 글에 커피 사진과 문구가 나타나 두 글이 세 글로 바뀌었다. 파일 입력과 게시 요청은 없었다. |
+| T3-03~04 | 후속 질문을 먼저 호출해도 무시했다. 첫 답변까지 진행 중, 후속 답변이 표시된 뒤 완료였다. 네 시대 중간에 홈으로 나간 뒤 모두 첫 조작으로 복원됐다. 각 단계마다 역사 문구가 달랐고 진행 중 강조 1개, 완료 후 0개였다. |
+| T4-01~04 | 빈 수집함에서 2026 → 2014 → 2005 → 1999 키보드 조작으로 각각 0/4 → 1/4 → 2/4 → 3/4 → 4/4를 확인했다. 같은 순서의 재완료, 새로고침, 새 탭에서 4/4였다. 저장 항목은 `k-web-archive:badges:v1:<연도>` 네 키와 값 `1`뿐이었다. 미정의 키와 잘못된 값은 제외됐다. 접근·쓰기 차단 각각 경고와 메모리 지급, 새로고침 후 임시 기록 소멸을 확인했다. |
+| T5-01~04 | 네 시대의 참고 자료 조회 결과 링크를 JSON과 대조했다. 250ms 지연, 503, 잘못된 JSON, 빈 객체를 가로채 로딩·실패·자료 없음 및 정상 재시도를 확인했다. 503 중에도 도서관 미션으로 1/4였다. 획득 조건을 키보드와 빠른 클릭 5회로 전환했고 동작 줄이기에서도 닫힘을 확인했다. |
+| 정적 경로·콘솔 | 정상 흐름에서 두 주소와 세 폭 모두 콘솔 경고·오류, 미처리 예외, 외부 요청, 리소스 실패 0건이었다. 미션 조작 중 추가 요청도 0건이다. HTML ID 78개와 참조 75개, 로컬 자산 9개와 CSS 경로의 대소문자, 문서 캡처 47개 너비 및 경로, JS 구문과 Git 공백 검사를 확인했다. |
+
+**실패** · 최종 로컬 검증에서 남은 실패는 없다. 비교 도구의 첫 검사에서 버튼 선택자의 따옴표 이스케이프 때문에 시간 초과가 발생했다. 별도 검증 파일에서 선택자를 고쳐 모든 연도·단계의 PNG 디코딩과 원본 너비를 재확인했다. 의도적으로 만든 JSON 오류와 저장 차단은 위의 예외 처리 검증에만 포함했다.
+
+**미검증** · T5-05의 이번 변경 공개 배포와 제출물은 승인 범위 밖이다. 모바일 실기기·다른 브라우저·스크린 리더 실청취는 해당 환경을 사용하지 않았다. 1920px 변경 전 화면은 캡처하지 않았다. 역사 화면의 미확인 부분은 출처 목록에 구분했다.
+
+**AI 활용 및 Git** · Codex로 원자료 대조, 독자적인 화면과 SVG 작성, Chrome 검증 및 증거 정리를 수행했다. 기존 생성 삽화는 체험용으로만 유지했다. 새 프레임워크나 서버 의존성은 없다. 배포 시 기존 미추적 WebP와 신규 SVG·JPEG 두 장을 함께 포함해야 한다. 스테이징·커밋·푸시·브랜치·배포 설정 변경은 수행하지 않았다.
+
+## 2026-12-16 · 수집함 배지 디자인
+
+**변경 범위** · 미션별로 다른 에나멜 핀 이미지를 제작해 수집함 카드에 배치했다. [HTML](../index.html)은 네 장을 상대 경로로 불러온다. [CSS](../assets/css/styles.css)는 기존 jQuery가 부여하는 `is-earned` 클래스에 맞춰 획득 전에는 흐린 회색, 획득 후에는 원래 색으로 보여 준다. 카드 제목과 상태 문구가 배지 이름과 획득 여부를 전달한다.
+
+| 미션 | 이미지 |
+| --- | --- |
+| 1999 · 디렉터리에서 도서관 안내 열기 | [노란 폴더와 커서가 들어간 CRT 모니터](../assets/images/badge-1999.webp) |
+| 2005 · 방명록에 인사 남기기 | [하트가 새겨진 열린 방명록](../assets/images/badge-2005.webp) |
+| 2014 · 커피 사진 올리기 | [커피 잔과 게시 화살표가 담긴 휴대전화](../assets/images/badge-2014.webp) |
+| 2026 · 추천 후속 질문으로 검색 이어가기 | [돋보기와 반짝임이 들어간 두 말풍선](../assets/images/badge-2026.webp) |
+
+**검증 환경과 재현** · Windows에서 Chrome 158.0.8127.108 헤드리스와 Playwright Core 1.66.0을 사용했다. Node 정적 HTTP 서버에서 루트 `http://127.0.0.1:8392/`와 저장소명 하위 경로 `http://127.0.0.1:8392/Frontend-Web-Development-Assignment/`를 열었다. 각 주소를 1440×900 키보드와 390×844 터치 에뮬레이션으로 확인했다. 깨끗한 브라우저 세션에서 수집함으로 들어가 미획득 카드를 연도순으로 완료하고, 2014년 미션을 다시 완료한 뒤 새로고침했다.
+
+| 테스트 | 결과 |
+| --- | --- |
+| T4-01, T4-02, T4-04 | 통과. 네 카드가 `0/4 → 4/4`로 한 장씩 회색에서 컬러로 전환됐다. 각 단계의 상태 문구와 이미지 스타일, 재완료·새로고침 후 `4/4`, 저장 키 네 개와 값 `1`을 확인했다. |
+| T1-03, T5-03과 이미지 확인 | 통과. 두 주소에서 WebP 네 장이 HTTP 200을 반환했고, 384×384 크기와 투명 배경을 확인했다. 두 폭에서 페이지 가로 넘침, 콘솔 경고·오류, 리소스 실패가 없었다. 획득 조건 펼치기와 접기도 동작했다. |
+| T4-03, T5-05, 모바일 실기기 및 스크린 리더 | 미검증. 이번 변경에서는 정상 브라우저 저장 흐름과 로컬 Chrome 화면을 검증했다. |
+
+**자산과 배포** · 내장 ImageGen으로 투명 PNG를 생성한 뒤 384×384 WebP로 변환했다. 네 장의 합계는 123,876바이트다. 첨부 사진의 에나멜 광택과 금속 테두리에서 착안했다. 배지 파일을 HTML·CSS와 함께 GitHub Pages에 올리면 같은 상대 경로로 제공된다.
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+네 프롬프트는 공통 문구에 해당 미션의 문구를 붙여 사용했다.
+
+> Use case: product-mockup. Create one original physical hard-enamel lapel pin for K-WEB ARCHIVE, shown as a photorealistic studio macro product photograph, isolated on fully transparent alpha. The provided collection reference guides materials only: smoothly polished colorful vitreous enamel inlays, raised reflective warm-gold metal partitions, die-struck contoured edge and a narrow visible solid metal sidewall. Original silhouette and artwork. View nearly face-on from above (about 8 degrees off straight-on), with soft studio light from upper left, crisp naturally uneven gold reflections, subtle enamel glints, sharp full-object focus. One single connected piece with a bold simple silhouette that reads at 96 pixels. Center the whole object on a square canvas filling about 80% of width, keep equal margins and do not crop it. Empty transparent surroundings, no surface, floating shadows, back hardware, text, numbers, logos, or extra objects.
+
+- **1999** · 1999 Korean web directory mission: a retro CRT desktop monitor pin, compact chunky warm-ivory bezel and short connected stand, deep cobalt enamel screen showing one prominent golden manila directory folder with a tiny filled ivory mouse pointer aimed at it, crisp generous enamel shapes. Palette ivory, cobalt, yellow and warm gold. The silhouette is unmistakably a '90s CRT rather than a modern thin screen.
+- **2005** · 2005 Korean minihomepage guestbook mission: a rounded peach and ivory open spiral-bound guestbook pin with a small glossy coral-red heart centered on the right page and two short solid terracotta enamel strokes on the left page to suggest a greeting. A warm peach cover, a thick ivory spread and a narrow center fold. Palette peach, coral, ivory and warm gold. The heart and small metal coil are integrated parts of the one connected pin, easily legible at thumbnail size.
+- **2014** · 2014 Korean mobile photo-sharing mission: an upright rounded golden-yellow smartphone pin containing the familiar composition of a coffee photo, a single ivory cup and saucer viewed from slightly above on the display, coffee as a rich chestnut enamel fill and warm cream screen area. A small solid up-arrow formed in the yellow enamel above the cup suggests posting. Prioritize a clear phone silhouette and bold coffee cup mark. Palette honey yellow, chestnut, ivory and warm gold.
+- **2026** · 2026 conversational AI search mission: one large mint-enamel speech bubble, overlapped at bottom right by a smaller deep-jade reply bubble with a golden four-point glint inset into the small bubble, and a simple deep-jade miniature magnifying-glass mark inset in the large bubble. The two bubbles are touching and cast as a single pin with a continuous raised gold edge. Clean silhouettes and strong enamel contrast. Palette mint, deep jade, pale cream and warm gold.
+
+</details>
+
+
+## 2026-12-16 · 시대 선택 화면 픽셀 디자인
+
+- 사용자 승인 시안의 체크무늬 배경, 남색 메뉴, 이중 테두리와 회색 설명 상자를 적용했다. 넓은 화면은 2×2, 720px 이하에서는 한 열로 표시한다. [홈 HTML](../index.html) · [화면 스타일](../assets/css/styles.css)
+- 홈의 네 버튼은 기존 `data-era-select` 이벤트와 제목·설명 연결을 그대로 쓴다. 전시와 수집함으로 이동하면 홈 전용 상단 메뉴와 배경 스타일이 해제된다. 기존 jQuery 미션·배지 코드에 변경이 없다. [전시 전환 코드](../assets/js/app.js)
+- 시안은 내장 ImageGen으로 만들었다. 실제 화면은 HTML과 CSS로 구현하고, 시안에 맞춰 모니터·폴더·미니홈피 문·사진·돋보기 말풍선을 각각 48×48 투명 PNG로 새로 그렸다. Galmuri11 Bold v2.40.4는 OFL 1.1 전문과 함께 로컬에 저장했다. 화면에서 쓰는 새 글꼴과 이미지 경로는 모두 상대 경로다. [아이콘 예시](../assets/images/pixel-1999.png) · [글꼴 원본](https://github.com/quiple/galmuri/tree/v2.40.4) · [라이선스](../assets/fonts/Galmuri-LICENSE.txt)
+
+**검증 환경** · Windows, Chrome 158.0.8127.108 헤드리스, Playwright Core 1.66.0. Node 정적 HTTP 서버에서 루트 `http://127.0.0.1:8394/`와 `/Frontend-Web-Development-Assignment/`에 같은 파일을 매핑했다. 1440×900에서 키보드, 390×844에서 터치 에뮬레이션으로 실행했다. 실제 렌더링은 `pixel-home-1440.png`, `pixel-home-390.png`로 로컬에 캡처했다.
+
+| 항목 | 결과 | 재현과 관찰 |
+| --- | --- | --- |
+| T1-01~03 | 통과 | 네 시대를 홈에서 각각 열고 제목과 체험 영역을 확인한 뒤 돌아왔다. 데스크톱에서 Tab, Shift+Tab, Space, Enter로 이동과 복귀를 재현하고 초점 표시를 확인했다. 320·360·390·720·721·1024·1440·1920px에서 카드나 메뉴가 잘리거나 가로로 넘치지 않았다. 두 경로에서 글꼴과 PNG 다섯 장이 HTTP 200으로 로드됐다. |
+| T2-01, T3-01~03, T4-01·02·04 | 통과 | 새 브라우저 세션에서 수집함의 미획득 카드로 네 미션을 완료했다. `0/4 → 4/4`, 2014년 미션을 홈에서 재완료한 뒤 중복 지급 없음, 새로고침 후 복원을 확인했다. 저장 항목은 배지 키 네 개와 값 `1`이었고 미션 중 네트워크 요청은 없었다. |
+| T5-01·03, 정적 검사 | 통과 | 1999년의 참고 자료 JSON이 로드됐고, 수집함의 획득 조건이 열리고 닫혔다. 정상 흐름에서 외부 요청, 콘솔 경고·오류, 리소스 실패가 없었다. `node --check assets/js/app.js`, `git diff --check`를 실행했다. |
+| T4-03, T5-02·05, 모바일 실기기 및 스크린 리더 | 미검증 | 이번 변경에서는 정상 저장·조회와 로컬 Chrome 흐름을 검증했다. 저장 차단·조회 실패 재현과 실제 Pages 배포는 수행하지 않았다. |
+
+## 2026-12-16 · 수집함과 전시 공통 UI 픽셀 디자인
+
+- [CSS](../assets/css/styles.css)에서 기존 체크무늬와 Galmuri11, 남색 상단 메뉴를 공통으로 적용했다. 수집함의 제목, 진행률, 카드, 획득 상태, 조건 보기에는 이중 테두리와 사각 버튼을 적용했다. 수집함은 데스크톱 4열, 840px 이하에서 2열이다.
+- 전시 상단의 복귀 버튼, 시대 제목, 참고 자료 상태·결과, 미션 가이드에 같은 스타일을 적용했다. 전시 프레임은 기존 화면 너비의 96%를 유지한다. 픽셀 글꼴은 공통 영역에 적용되며, 전시 내부의 시대별 배경·글꼴·조작 요소는 기존 스타일을 사용한다. HTML, JavaScript와 배지 WebP 네 장의 변경 전후 해시가 일치했다.
+- **환경** · Windows Chrome 158.0.8127.108 헤드리스, Playwright Core 1.66.0. Node 정적 HTTP 서버 두 포트 `8395`(렌더링 비교)와 `8396`(기능 검증)에서 루트와 `/Frontend-Web-Development-Assignment/`를 실행했다. 1440×900 키보드와 390×844 터치 에뮬레이션으로 핵심 흐름을 확인했다. 검증용 캡처는 로컬 증거 폴더의 `retro-collection-*.png`, `retro-exhibit-*.png`에 저장했다.
+
+| 항목 | 결과 | 재현과 관찰 |
+| --- | --- | --- |
+| T1-01~03, T7-01 | 통과 | 320·390·640·721·880·1024·1440·1920px에서 수집함과 네 전시의 버튼·본문 잘림 및 가로 넘침을 검사했다. 네 전시가 화면 너비의 96%이고, 첫 조작이 보였다. 시대 선택의 390·1440px 캡처 해시는 전후 동일했다. 전시 내부 네 화면의 글꼴·색·배경·요소 크기도 대조했다. |
+| T2-01, T3-01~03, T4-01~04 | 통과 | 배지 네 장이 미획득 회색에서 획득 컬러로 바뀌고 `0/4 → 4/4`가 됐다. 재완료·새로고침 후 `4/4`를 확인했다. 저장 차단 시 수집함까지 경고가 보였고 임시 집계는 `1/4`, 새로고침 후에는 `0/4`였다. 정상 저장에는 배지 키 네 개와 값 `1`만 있었다. |
+| T5-01~03, 정적 검사 | 통과 | 참고 자료 로딩·503 실패·빈 결과·재시도 성공을 재현했다. 조건 보기는 키보드와 동작 줄이기 환경에서 펼쳐지고 닫혔다. 정상 경로의 콘솔·네트워크 오류 0건, JS 구문과 Git 공백 검사를 확인했다. |
+| 공개 Pages, 모바일 실기기, 스크린 리더 | 미검증 | 로컬 HTTP와 Chrome 에뮬레이션을 사용했다. 이번 작업으로 새 자산이나 배포 설정을 추가하지 않았다. |
+
 ## 단계별 기록 양식
 
 ### YYYY-MM-DD · 단계 이름

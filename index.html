@@ -30,209 +30,322 @@
     <p class="container storage-status" role="status"></p>
 
     <section id="home-view" data-view aria-labelledby="home-title">
-      <div class="hero">
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <h1 id="home-title" tabindex="-1">한국 인터넷<br>
-              시간여행 박물관</h1>
-            <p>야후코리아의 디렉터리에서 네이버 AI탭까지.<br class="desktop-break"> 한국 인터넷의 변화가 담긴 네 시대를 만나보세요.</p>
-            <button class="primary-button" type="button" data-view-target="home-view" data-focus-target="eras-title">
-              시대 고르기 <span aria-hidden="true">↓</span>
-            </button>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="hero-window">
-              <div class="window-bar"><i></i><i></i><i></i></div>
-              <div class="globe"></div>
-              <div class="window-pointer"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <section class="container era-section" aria-labelledby="eras-title">
-        <h2 id="eras-title" tabindex="-1">시대를 선택하세요</h2>
-        <ul class="card-grid era-list">
-          <li>
-            <button class="era-card" type="button" data-era-select data-era="1999" aria-labelledby="year-1999 name-1999" aria-describedby="summary-1999">
-              <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
-              <span class="era-card-body">
-                <span class="era-year" id="year-1999">1999</span>
-                <span class="era-name" id="name-1999">야후코리아</span>
-                <span class="era-summary" id="summary-1999">주제별 웹 디렉터리</span>
-                <span class="era-arrow" aria-hidden="true">→</span>
-              </span>
-            </button>
-          </li>
-          <li>
-            <button class="era-card" type="button" data-era-select data-era="2005" aria-labelledby="year-2005 name-2005" aria-describedby="summary-2005">
-              <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
-              <span class="era-card-body">
-                <span class="era-year" id="year-2005">2005</span>
-                <span class="era-name" id="name-2005">싸이월드</span>
-                <span class="era-summary" id="summary-2005">미니홈피와 방명록</span>
-                <span class="era-arrow" aria-hidden="true">→</span>
-              </span>
-            </button>
-          </li>
-          <li>
-            <button class="era-card" type="button" data-era-select data-era="2014" aria-labelledby="year-2014 name-2014" aria-describedby="summary-2014">
-              <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
-              <span class="era-card-body">
-                <span class="era-year" id="year-2014">2014</span>
-                <span class="era-name" id="name-2014">카카오스토리</span>
-                <span class="era-summary" id="summary-2014">사진으로 나누는 일상</span>
-                <span class="era-arrow" aria-hidden="true">→</span>
-              </span>
-            </button>
-          </li>
-          <li>
-            <button class="era-card" type="button" data-era-select data-era="2026" aria-labelledby="year-2026 name-2026" aria-describedby="summary-2026">
-              <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
-              <span class="era-card-body">
-                <span class="era-year" id="year-2026">2026</span>
-                <span class="era-name" id="name-2026">네이버 AI탭</span>
-                <span class="era-summary" id="summary-2026">질문이 이어지는 검색</span>
-                <span class="era-arrow" aria-hidden="true">→</span>
-              </span>
-            </button>
-          </li>
-        </ul>
-      </section>
+      <h1 id="home-title" tabindex="-1">한국 인터넷 시간여행 박물관</h1>
+      <ul class="era-list" id="eras-title" tabindex="-1" aria-label="시대 선택">
+        <li>
+          <button class="era-card" type="button" data-era-select data-era="1999" aria-labelledby="year-1999 name-1999" aria-describedby="summary-1999">
+            <img class="era-icon" src="./assets/images/pixel-1999.png" width="48" height="48" alt="">
+            <span class="era-card-body">
+              <span class="era-year" id="year-1999">1999</span>
+              <span class="era-link"><span class="era-name" id="name-1999">야후코리아</span><span aria-hidden="true">&nbsp;→</span></span>
+              <span class="era-summary" id="summary-1999">주제별 웹 디렉터리</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="era-card" type="button" data-era-select data-era="2005" aria-labelledby="year-2005 name-2005" aria-describedby="summary-2005">
+            <img class="era-icon" src="./assets/images/pixel-2005.png" width="48" height="48" alt="">
+            <span class="era-card-body">
+              <span class="era-year" id="year-2005">2005</span>
+              <span class="era-link"><span class="era-name" id="name-2005">싸이월드</span><span aria-hidden="true">&nbsp;→</span></span>
+              <span class="era-summary" id="summary-2005">미니홈피와 방명록</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="era-card" type="button" data-era-select data-era="2014" aria-labelledby="year-2014 name-2014" aria-describedby="summary-2014">
+            <img class="era-icon" src="./assets/images/pixel-2014.png" width="48" height="48" alt="">
+            <span class="era-card-body">
+              <span class="era-year" id="year-2014">2014</span>
+              <span class="era-link"><span class="era-name" id="name-2014">카카오스토리</span><span aria-hidden="true">&nbsp;→</span></span>
+              <span class="era-summary" id="summary-2014">사진으로 나누는 일상</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="era-card" type="button" data-era-select data-era="2026" aria-labelledby="year-2026 name-2026" aria-describedby="summary-2026">
+            <img class="era-icon" src="./assets/images/pixel-2026.png" width="48" height="48" alt="">
+            <span class="era-card-body">
+              <span class="era-year" id="year-2026">2026</span>
+              <span class="era-link"><span class="era-name" id="name-2026">네이버 AI탭</span><span aria-hidden="true">&nbsp;→</span></span>
+              <span class="era-summary" id="summary-2026">질문이 이어지는 검색</span>
+            </span>
+          </button>
+        </li>
+      </ul>
     </section>
 
     <section class="container inner-view" id="experience-view" data-view aria-labelledby="experience-title" hidden>
-      <button class="back-button" type="button" data-view-target="home-view" data-focus-target="eras-title">
+      <button aria-label="시대 선택으로 돌아가기" class="back-button" type="button" data-view-target="home-view" data-focus-target="eras-title">
         <span aria-hidden="true">←</span> 시대 선택으로 돌아가기
       </button>
       <div class="view-heading">
         <p class="era-year" id="experience-year"></p>
         <h1 id="experience-title" tabindex="-1" aria-describedby="experience-year"></h1>
         <p class="view-description" id="experience-summary"></p>
+        <button class="secondary-button" id="reference-load" type="button" aria-controls="reference-output">참고 자료 불러오기</button>
+      </div>
+      <div id="reference-output">
+        <p id="reference-status" role="status" aria-atomic="true"></p>
+        <div id="reference-result" hidden>
+          <h3 id="reference-title"></h3>
+          <p id="reference-summary"></p>
+          <p><a id="reference-source"></a></p>
+        </div>
       </div>
       <div class="experience-grid">
-        <section class="panel era-exhibit directory" data-experience-era="1999" aria-labelledby="directory-title" hidden>
-          <header class="exhibit-heading">
-            <h2 id="directory-title">웹 디렉터리</h2>
-            <span>체험용 구성</span>
+        <aside class="guide" aria-labelledby="guide-title">
+          <h2 id="guide-title">미션 가이드</h2>
+          <div role="status" aria-atomic="true">
+            <p class="guide-status"></p>
+            <p id="guide-context"></p>
+          </div>
+        </aside>
+        <section class="directory" data-experience-era="1999" aria-labelledby="directory-title" hidden>
+          <header class="portal-head">
+            <h2 id="directory-title">야후! <span>코리아</span></h2>
+            <button id="directory-open" type="button" aria-controls="directory-list" aria-expanded="false" data-mission-target>주제별 디렉터리 열기</button>
+            <p>뉴스　·　날씨　·　스포츠　·　메일　·　주소록　·　메신저　·　지도</p>
           </header>
-          <div class="exhibit-body">
-            <button class="exhibit-action" id="directory-open" type="button" aria-controls="directory-list" aria-expanded="false" data-mission-target>주제별 디렉터리 열기</button>
-            <ul class="directory-topics" id="directory-list" hidden>
+          <div class="portal-body">
+            <p class="directory-key"><b>1999년 10월</b> 대분류 14개와 하위 분류 일부 <span>★ 사이트명·상세·뉴스는 체험용</span></p>
+            <ul class="directory-topics" id="directory-list">
               <li>
-                <h3>과학 <span>· 체험용 분류</span></h3>
-                <button class="exhibit-action" type="button" data-directory-entry="stargazing" aria-controls="directory-detail">별빛 관측 모임</button>
+                <button class="topic" type="button">예술과 인문</button>
+                <span>사진 · 전통예술 · 디자인 · 문학</span>
+                <button type="button" data-directory-entry="arts" aria-controls="directory-detail" hidden>우리 동네 사진관</button>
               </li>
               <li>
-                <h3>생활 <span>· 체험용 분류</span></h3>
-                <button class="exhibit-action" id="directory-goal" type="button" data-directory-entry="library" aria-controls="directory-detail" data-mission-target>동네 도서관 안내</button>
+                <button class="topic" type="button">뉴스와 미디어</button>
+                <span>잡지 · TV · 신문</span>
+                <button type="button" data-directory-entry="press" aria-controls="directory-detail" hidden>청소년 신문</button>
+              </li>
+              <li>
+                <button class="topic" type="button">비지니스와 경제</button>
+                <span>회사 · 취업 · 금융/투자</span>
+                <button type="button" data-directory-entry="jobs" aria-controls="directory-detail" hidden>취업 정보 광장</button>
+              </li>
+              <li>
+                <button class="topic" type="button">레크리에이션과 스포츠</button>
+                <span>스포츠 · 게임 · 여행 · 자동차</span>
+                <button type="button" data-directory-entry="travel" aria-controls="directory-detail" hidden>기차로 떠나는 여행</button>
+              </li>
+              <li>
+                <button class="topic" type="button">컴퓨터와 인터넷</button>
+                <span>인터넷 · WWW · 네트워크</span>
+                <button type="button" data-directory-entry="web" aria-controls="directory-detail" hidden>첫 홈페이지 만들기</button>
+              </li>
+              <li>
+                <button class="topic" type="button">참고자료</button>
+                <span>도서관 · 사전 · 전화번호 · 통계</span>
+                <button type="button" id="directory-goal" data-mission-target data-directory-entry="library" aria-controls="directory-detail" hidden>동네 도서관 안내</button>
+              </li>
+              <li>
+                <button class="topic" type="button">교육</button>
+                <span>대학교 · 초중고 · 대입</span>
+                <button type="button" data-directory-entry="school" aria-controls="directory-detail" hidden>우리 학교 소식</button>
+              </li>
+              <li>
+                <button class="topic" type="button">지역정보</button>
+                <span>한국 · 국가별 · 세계지역별</span>
+                <button type="button" data-directory-entry="town" aria-controls="directory-detail" hidden>우리 고장 길잡이</button>
+              </li>
+              <li>
+                <button class="topic" type="button">엔터테인먼트</button>
+                <span>영화 · 음악 · 유머 · 만화</span>
+                <button type="button" data-directory-entry="film" aria-controls="directory-detail" hidden>주말 영화 동호회</button>
+              </li>
+              <li>
+                <button class="topic" type="button">자연과학</button>
+                <span>생물학 · 천문학 · 공학</span>
+                <button type="button" data-directory-entry="stargazing" aria-controls="directory-detail" hidden>별빛 관측 모임</button>
+              </li>
+              <li>
+                <button class="topic" type="button">정부</button>
+                <span>행정부 · 정치 · 법</span>
+                <button type="button" data-directory-entry="law" aria-controls="directory-detail" hidden>생활 법률 사전</button>
+              </li>
+              <li>
+                <button class="topic" type="button">사회과학</button>
+                <span>심리학 · 사회학 · 언어학</span>
+                <button type="button" data-directory-entry="language" aria-controls="directory-detail" hidden>우리말 연구회</button>
+              </li>
+              <li>
+                <button class="topic" type="button">건강과 의학</button>
+                <span>의학 · 전통의학 · 건강상담</span>
+                <button type="button" data-directory-entry="walk" aria-controls="directory-detail" hidden>아침 산책 동호회</button>
+              </li>
+              <li>
+                <button class="topic" type="button">사회와 문화</button>
+                <span>사람들 · 어린이 · 종교</span>
+                <button type="button" data-directory-entry="people" aria-controls="directory-detail" hidden>이웃 이야기</button>
               </li>
             </ul>
-            <article class="exhibit-result" id="directory-detail" aria-labelledby="directory-detail-title" hidden>
-              <p class="exhibit-label">체험용 상세</p>
-              <h3 id="directory-detail-title" tabindex="-1"></h3>
-              <p id="directory-detail-copy"></p>
-            </article>
+            <aside class="portal-side">
+              <article aria-live="polite" id="directory-detail" aria-labelledby="directory-detail-title" hidden>
+                <h3>체험용 상세</h3>
+                <h4 id="directory-detail-title" tabindex="-1"></h4>
+                <p id="directory-detail-copy"></p>
+              </article>
+              <h3>화제의 뉴스</h3>
+              <ul>
+                <li>새천년 맞이 행사 준비 한창</li>
+                <li>주말 전국에 가을비 소식</li>
+                <li>독서의 계절, 동네 도서관 북적</li>
+                <li>가을밤 별자리 관측 행사 열려</li>
+              </ul>
+              <h3>이달의 주제</h3>
+              <p>가을 나들이 · 단풍 여행<br>프로야구 · 주말 극장가</p>
+            </aside>
           </div>
         </section>
-        <section class="panel minihome" data-experience-era="2005" aria-labelledby="minihome-title" hidden>
-          <header class="minihome-header">
-            <h2 id="minihome-title">미니홈피</h2>
-            <span>체험용 화면</span>
-          </header>
-          <div class="minihome-body">
-            <div class="minihome-profile">
-              <span class="era-art" data-era="2005" aria-hidden="true"><span class="era-symbol"></span></span>
-              <p>기록관의 미니홈피</p>
+        <section class="minihome" data-experience-era="2005" aria-labelledby="minihome-title" hidden>
+          <div class="diary">
+            <header class="diary-header">
+              <p class="visits"><span lang="en">TODAY</span> <strong>12</strong> 　|　 TOTAL 248</p>
+              <h2 id="minihome-title">기록관지기의 작은 다락방 <span>♡</span></h2>
+              <small>체험용 미니홈피</small>
+            </header>
+            <div class="profile">
+              <p class="mood">TODAY IS <b>♥ 설렘</b></p>
+              <img src="./assets/images/diary-cat.svg" width="180" height="130" alt="헤드폰을 쓴 고양이 프로필">
+              <div>
+                <strong>기록관지기</strong>
+                <p>인터넷에서 보낸 하루를 모아요.<br>다녀간 흔적 남겨주세요 ^-^</p>
+              </div>
+              <div class="diary-music">♫　오후의 산책<br><span aria-hidden="true">▂▃▅▇▅▃▆▂▅▃▂</span>　01:28</div>
             </div>
-            <div class="minihome-content">
+            <div class="diary-tabs">
+              <button id="diary-home" type="button" aria-controls="minihome-welcome" disabled>홈</button>
+              <button id="guestbook-open" type="button" aria-controls="guestbook" aria-expanded="false" aria-describedby="guide-context" data-mission-target>방명록</button>
+            </div>
+            <div class="diary-page">
               <div id="minihome-welcome">
-                <h3>어서 오세요!</h3>
+                <h3>Updated news <small>최근 소식</small></h3>
+                <div class="diary-news">
+                  <p><b>사진첩</b> 가을 소풍, 필름 한 통</p>
+                  <p><b>다이어리</b> 오늘부터 나도 미니홈피 주인!</p>
+                  <p><b>사진첩</b> 학교 앞 문구점에서</p>
+                  <p><b>다이어리</b> 방에 새 의자를 놓았다 ♡</p>
+                </div>
+                <figure class="minihome-room">
+                  <figcaption>Mini Room <small>나의 미니룸</small></figcaption>
+                  <img src="./assets/images/cyworld-miniroom.webp" width="900" height="600" alt="살구색 의자와 책장으로 꾸민 픽셀 그림 속 작은 방">
+                </figure>
+                <p class="diary-note"><b>일촌평</b>　새로 꾸민 방 너무 예쁘다~ (단짝 하늘)</p>
               </div>
               <section id="guestbook" aria-labelledby="guestbook-title" hidden>
-                <h3 id="guestbook-title">방명록</h3>
+                <h3 id="guestbook-title">Guest Book <small>방명록</small></h3>
                 <form id="guestbook-form" autocomplete="off">
-                  <label for="guestbook-message">인사말</label>
-                  <input id="guestbook-message" type="text" autocomplete="off" aria-describedby="guestbook-error" data-mission-target>
+                  <label for="guestbook-message">방문자의 인사말</label>
+                  <input id="guestbook-message" type="text" autocomplete="off" aria-describedby="guestbook-error guide-context" data-mission-target>
                   <p id="guestbook-error" class="guestbook-error" role="alert"></p>
-                  <button id="guestbook-submit" type="submit" data-mission-target>등록</button>
+                  <button id="guestbook-submit" type="submit" aria-describedby="guide-context" data-mission-target>등록</button>
                 </form>
                 <article class="guestbook-entry" id="guestbook-entry" aria-labelledby="guestbook-entry-title" hidden>
-                  <h4 id="guestbook-entry-title" tabindex="-1">체험용 방명록 글</h4>
+                  <h4 id="guestbook-entry-title" tabindex="-1" aria-describedby="guide-context">No. 1　방문자 · 체험용 방명록 글</h4>
                   <p></p>
                 </article>
               </section>
             </div>
-            <button id="guestbook-open" type="button" aria-controls="guestbook" aria-expanded="false" data-mission-target>방명록</button>
           </div>
         </section>
-        <section class="panel era-exhibit story" data-experience-era="2014" aria-labelledby="story-title" hidden>
-          <header class="exhibit-heading">
-            <h2 id="story-title">스토리 피드</h2>
-            <span>체험용 구성</span>
+        <section class="story" data-experience-era="2014" aria-labelledby="story-title" hidden>
+          <header class="story-bar">
+            <h2 id="story-title">카카오스토리</h2>
+            <button id="story-open" type="button" aria-controls="story-composer" data-mission-target>＋ 글쓰기</button>
+            <small>체험용 피드</small>
           </header>
-          <div class="exhibit-body">
-            <button class="exhibit-action" id="story-open" type="button" aria-controls="story-composer" data-mission-target>글쓰기</button>
+          <div class="story-tabs" role="group" aria-label="앱 2.0 메뉴 예시">
+            <b>소식</b><span>내스토리</span><span>친구</span><span>더보기</span>
+          </div>
+          <div class="story-stream">
             <section id="story-composer" aria-labelledby="story-composer-title" hidden>
               <h3 id="story-composer-title">사진으로 글쓰기</h3>
-              <button class="exhibit-action story-photo" id="story-photo" type="button" data-mission-target>
+              <p>오늘은 커피 한 잔과 함께 잠깐 쉬어 가요.</p>
+              <button class="story-photo" id="story-photo" type="button" data-mission-target>
                 <img src="./assets/images/story-coffee.jpg" width="500" height="500" alt="받침에 놓인 커피 한 잔">
                 <span>예시 사진 선택</span>
               </button>
-              <button class="exhibit-action" id="story-publish" type="button" data-mission-target disabled>올리기</button>
+              <p>체험용 예시로만 작성하며 외부에 게시되지 않아요.</p>
+              <button id="story-publish" type="button" data-mission-target disabled>올리기</button>
             </section>
-            <article class="exhibit-result story-post" id="story-post" aria-labelledby="story-post-title" hidden>
-              <h3 id="story-post-title" tabindex="-1">체험용 게시물</h3>
-              <img src="./assets/images/story-coffee.jpg" width="500" height="500" alt="받침에 놓인 커피 한 잔">
-              <p>오늘은 커피 한 잔과 함께 잠깐 쉬어 가요.</p>
-            </article>
-          </div>
-        </section>
-        <section class="panel era-exhibit ai-exhibit" data-experience-era="2026" aria-labelledby="ai-title" hidden>
-          <header class="exhibit-heading">
-            <h2 id="ai-title">대화형 검색</h2>
-            <span>체험용 구성</span>
-          </header>
-          <div class="exhibit-body">
-            <div class="ai-search" id="ai-search">
-              <span>검색</span>
-              <button class="exhibit-action" id="ai-open" type="button" aria-controls="ai-conversation" data-mission-target>AI탭 열기</button>
-            </div>
-            <section id="ai-conversation" aria-labelledby="ai-conversation-title" hidden>
-              <h3 id="ai-conversation-title">AI탭</h3>
-              <button class="exhibit-action ai-question" id="ai-question" type="button" aria-controls="ai-first-answer" data-mission-target>인터넷 박물관에서는 무엇을 볼 수 있나요?</button>
-              <article class="exhibit-result" id="ai-first-answer" aria-labelledby="ai-first-title" hidden>
-                <h4 id="ai-first-title" tabindex="-1">체험용 응답</h4>
-                <p>야후코리아의 디렉터리 탐색, 싸이월드 방명록, 카카오스토리 사진 공유, 네이버 AI탭을 체험할 수 있어요.</p>
+            <div id="story-feed">
+              <article id="story-post" aria-labelledby="story-post-title" hidden>
+                <h3 id="story-post-title" tabindex="-1">나 <small>방금 · 새 체험용 게시물</small></h3>
+                <p>오늘은 커피 한 잔과 함께 잠깐 쉬어 가요.</p>
+                <img src="./assets/images/story-coffee.jpg" width="500" height="500" alt="받침에 놓인 커피 한 잔">
+                <p class="reactions">♥ 0　　댓글 0</p>
               </article>
-              <div id="ai-follow-up" hidden>
-                <p class="exhibit-label">추천 후속 질문</p>
-                <button class="exhibit-action ai-question" id="ai-follow-question" type="button" aria-controls="ai-follow-answer" data-mission-target>사진 공유를 체험하려면 어느 시대로 가나요?</button>
-              </div>
-              <article class="exhibit-result" id="ai-follow-answer" aria-labelledby="ai-follow-title" hidden>
-                <h4 id="ai-follow-title" tabindex="-1">체험용 후속 응답</h4>
-                <p>2014년 카카오스토리에서 예시 사진을 골라 체험 피드에 글을 올릴 수 있어요.</p>
+              <article>
+                <h3>하늘 <small>12분 전</small></h3>
+                <p>산책길에 만난 벚꽃 터널. 이번 주말엔 같이 걸을래?</p>
+                <img src="./assets/images/story-flowers.jpg" width="960" height="1279" alt="양옆에서 벚꽃이 활짝 핀 서울숲 길">
+                <p class="reactions">♥ 좋아요 8　　★ 멋져요 3　　댓글 2</p>
               </article>
-            </section>
-          </div>
-        </section>
-        <aside class="panel guide" aria-labelledby="guide-title">
-          <h2 id="guide-title">미션 가이드</h2>
-          <p class="guide-status" role="status">현재 수행할 수 있는 미션이 없습니다.</p>
-          <h3>시대 배경</h3>
-          <p id="guide-context"></p>
-          <div class="guide-reference">
-            <button class="secondary-button" id="reference-load" type="button" aria-controls="reference-output">참고 자료 불러오기</button>
-            <div id="reference-output">
-              <p id="reference-status" role="status" aria-atomic="true"></p>
-              <div id="reference-result" hidden>
-                <h3 id="reference-title"></h3>
-                <p id="reference-summary"></p>
-                <p><a id="reference-source"></a></p>
-              </div>
+              <article>
+                <h3>민우 <small>1시간 전</small></h3>
+                <p>우리 집 막내는 오늘도 창가에서 낮잠 중 ㅎㅎ</p>
+                <img src="./assets/images/story-cat.jpg" width="960" height="720" alt="창문 곁에서 앞발을 뻗고 자는 고양이">
+                <p class="reactions">♥ 좋아요 12　　댓글 4</p>
+              </article>
             </div>
           </div>
-        </aside>
+        </section>
+        <section class="ai-exhibit" data-experience-era="2026" aria-label="네이버 AI탭 체험" hidden>
+          <div id="ai-search">
+            <h2 id="ai-title">네이버 검색</h2>
+            <div class="ai-search-bar">
+              <span class="search-glass" aria-hidden="true"></span>
+              <span>네이버 통합검색</span>
+              <button id="ai-open" type="button" aria-controls="ai-conversation" data-mission-target>AI탭 열기</button>
+            </div>
+            <ul class="service-row" aria-label="검색창 아래 서비스 예시">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></svg>메일</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v5a7 7 0 0 1-14 0zm14 1h2a3 3 0 0 1 0 6h-2M8 2v2m5-2v2M3 22h15"/></svg>카페</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v14h-7l-5 4v-4H3zM7 9h10M7 13h6"/></svg>블로그</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>쇼핑</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h15v17H3zm15 5h3v12h-3M7 8h7m-7 4h7m-7 4h4"/></svg>뉴스</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>지도</li>
+            </ul>
+            <p>체험용 검색 화면 · AI탭만 이용할 수 있어요.</p>
+          </div>
+          <section id="ai-conversation" aria-labelledby="ai-conversation-title" hidden>
+            <header>
+              <h2 id="ai-conversation-title">AI탭</h2>
+              <span>체험용 대화 · 고정 응답</span>
+            </header>
+            <div class="ai-thread">
+              <div class="ai-start">
+                <h3>무엇이 궁금하세요?</h3>
+                <p class="ai-prompt">체험용 질문을 선택해 보세요</p>
+              </div>
+              <div class="ai-discussion">
+                <p class="ai-label">추천 질문</p>
+                <button class="ai-question" id="ai-question" type="button" aria-controls="ai-first-answer" data-mission-target>인터넷 박물관에서는 무엇을 볼 수 있나요?</button>
+                <article id="ai-first-answer" aria-labelledby="ai-first-title" hidden>
+                  <h4 id="ai-first-title" tabindex="-1">체험용 응답</h4>
+                  <p>야후코리아의 디렉터리 탐색, 싸이월드 방명록, 카카오스토리 사진 공유, 네이버 AI탭을 체험할 수 있어요.</p>
+                </article>
+                <div id="ai-follow-up" hidden>
+                  <p class="ai-label">추천 후속 질문</p>
+                  <button class="ai-question" id="ai-follow-question" type="button" aria-controls="ai-follow-answer" data-mission-target>사진 공유를 체험하려면 어느 시대로 가나요?</button>
+                </div>
+                <article id="ai-follow-answer" aria-labelledby="ai-follow-title" hidden>
+                  <h4 id="ai-follow-title" tabindex="-1">체험용 후속 응답</h4>
+                  <p>2014년 카카오스토리에서 예시 사진을 골라 체험 피드에 글을 올릴 수 있어요.</p>
+                </article>
+              </div>
+              <aside class="ai-related" aria-label="답변과 관련된 전시">
+                <h3>관련 전시</h3>
+                <p><b>1999</b> 야후코리아</p>
+                <p><b>2005</b> 싸이월드</p>
+                <p><b>2014</b> 카카오스토리</p>
+                <p><b>2026</b> 네이버 AI탭</p>
+              </aside>
+            </div>
+          </section>
+        </section>
       </div>
     </section>
 
@@ -252,25 +365,33 @@
       </div>
       <ul class="card-grid badge-list" aria-label="시대별 배지">
         <li class="badge-card" data-era="1999">
-          <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+          <span class="era-art">
+            <img class="badge-image" src="./assets/images/badge-1999.webp" width="384" height="384" alt="">
+          </span>
           <h2 id="badge-1999-title">1999 인터넷 접속</h2>
           <p class="badge-state">미획득</p>
           <button type="button" data-badge-mission aria-describedby="badge-1999-title">미션 시작</button>
         </li>
         <li class="badge-card" data-era="2005">
-          <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+          <span class="era-art">
+            <img class="badge-image" src="./assets/images/badge-2005.webp" width="384" height="384" alt="">
+          </span>
           <h2 id="badge-2005-title">2005 미니홈피</h2>
           <p class="badge-state">미획득</p>
           <button type="button" data-badge-mission aria-describedby="badge-2005-title">미션 시작</button>
         </li>
         <li class="badge-card" data-era="2014">
-          <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+          <span class="era-art">
+            <img class="badge-image" src="./assets/images/badge-2014.webp" width="384" height="384" alt="">
+          </span>
           <h2 id="badge-2014-title">2014 모바일 공유</h2>
           <p class="badge-state">미획득</p>
           <button type="button" data-badge-mission aria-describedby="badge-2014-title">미션 시작</button>
         </li>
         <li class="badge-card" data-era="2026">
-          <span class="era-art" aria-hidden="true"><span class="era-symbol"></span></span>
+          <span class="era-art">
+            <img class="badge-image" src="./assets/images/badge-2026.webp" width="384" height="384" alt="">
+          </span>
           <h2 id="badge-2026-title">2026 AI 검색</h2>
           <p class="badge-state">미획득</p>
           <button type="button" data-badge-mission aria-describedby="badge-2026-title">미션 시작</button>
